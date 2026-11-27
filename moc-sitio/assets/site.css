@@ -2802,3 +2802,24 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .pie::after{grid-row:4}
   .acerca{gap:2.5rem}
 }
+
+/* Ronda 31 (móvil): todos los collages con el margen reducido a la mitad, como el de «Take the whole house» */
+@media (max-width:640px){
+  .suite-fotos,.servicios-fotos,.cc-mosaico,.mosaico-casa,.galeria--mosaico,.insta__fotos,
+  .cierre--duo:not(.cierre--una) .cierre__fotos{margin-inline:calc(var(--gutter) * -.5)}
+  .galeria-completa{padding-inline:calc(var(--gutter) * .5)}
+}
+@media (max-width:640px){
+  /* estos collages van dentro de bloques sin margen propio: medio margen hacia adentro */
+  .suite-fotos,.mosaico-casa{margin-inline:calc(var(--gutter) * .5)}
+  .mosaico-casa .galeria--mosaico{margin-inline:0}
+}
+@media (max-width:640px){
+  .mosaico-casa .galeria--mosaico{padding-inline:0}
+  /* carruseles: la primera foto arranca a medio margen, igual que los collages */
+  .carrusel-pista{padding-inline:calc(var(--gutter) * .5);scroll-padding-inline:calc(var(--gutter) * .5)}
+}
+@media (max-width:640px){
+  .mosaico-casa{margin-inline:0!important}
+  .mosaico-casa .galeria--mosaico{margin-inline:calc(var(--gutter) * -.5)!important}
+}
