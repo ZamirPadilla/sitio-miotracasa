@@ -960,7 +960,8 @@
     };
     var programar = function () {
       clearTimeout(timer);
-      var pausa = encima || document.hidden;
+      // no avanza hasta que el carrusel está a la vista: al llegar siempre empieza en la primera casa
+      var pausa = encima || document.hidden || !enVista;
       caja.classList.toggle('en-pausa', !!pausa);
       if (quieto || pausa) { return; }
       // al reanudar, el segmento vuelve a llenarse desde cero junto con el temporizador
@@ -987,6 +988,14 @@
       if (Math.abs(dx) > 40) { mostrar(actual + (dx < 0 ? 1 : -1), true); }
     }, { passive: true });
     document.addEventListener('visibilitychange', programar);
+    var enVista = !('IntersectionObserver' in window);
+    if (!enVista) {
+      new IntersectionObserver(function (e) {
+        var antes = enVista;
+        enVista = e[0].isIntersecting;
+        if (enVista !== antes) { programar(); }
+      }, { threshold: 0.55 }).observe(caja);
+    }
     pintarGuia(0);
     programar();
   }
