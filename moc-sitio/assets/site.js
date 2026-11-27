@@ -942,6 +942,20 @@
     });
   }
 
+
+  /* ---------- Botón flotante de WhatsApp (teléfono): aparece al bajar, después de la portada ---------- */
+  function iniciarWhatsapp() {
+    var b = document.querySelector('.whatsapp-flotante');
+    if (!b) { return; }
+    var pendiente = false;
+    var revisar = function () {
+      pendiente = false;
+      b.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+    };
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
+    revisar();
+  }
+
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
   function iniciarMapa() {
     var caja = document.getElementById('mapa-caja');
@@ -1466,7 +1480,7 @@
     pintar();
   }
 
-  [iniciarSizes, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
+  [iniciarSizes, iniciarWhatsapp, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
    iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
     try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
   });
