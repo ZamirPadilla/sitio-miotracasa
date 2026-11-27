@@ -1109,9 +1109,7 @@
         var el = e.target; obs.unobserve(el);
         if (el.classList.contains('revela')) { el.classList.add('revela-on'); }
         else if (el.hasAttribute('data-cuenta')) { contar(el); }
-        else if (el.classList.contains('carrusel-pista')) {
-          if (el.scrollLeft < 4) { el.classList.add('asoma'); setTimeout(function () { el.classList.remove('asoma'); }, 2200); }
-        }
+        // los carruseles ya no se mueven solos para «invitar» a deslizar
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     if (!quieto) {

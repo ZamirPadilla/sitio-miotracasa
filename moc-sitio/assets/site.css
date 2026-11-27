@@ -2683,3 +2683,7 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 @media (max-width:640px){.portada--inicio{padding-block:0!important}}
 /* divisor entre la descripción y las cuatro razones de la casa completa */
 .completa__razones{border-top:1px solid var(--filete);padding-top:clamp(1.6rem,2.4vw,2rem)}
+
+/* Ronda 24: carruseles sin el amague automático; menos aire arriba de «The house at a glance» en teléfono */
+.carrusel-pista.asoma > *{animation:none!important}
+@media (max-width:640px){.ofertas#la-casa{padding-top:calc(var(--seccion) * .62)}}
