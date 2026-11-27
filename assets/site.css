@@ -2846,3 +2846,4 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .pelicula__completa{display:none}
 @media (max-width:640px){.pelicula__completa{display:inline-flex}}
 .pelicula__video:fullscreen{object-fit:contain;background:#000}
+@media (max-width:640px){.intro h2{max-width:none;text-wrap:balance}}
