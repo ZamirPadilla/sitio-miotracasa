@@ -2766,3 +2766,39 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .zoom-vivo img{animation:zoom-vivo 14s ease-in-out infinite alternate;animation-play-state:paused;transition:none!important}
   .zoom-vivo.vivo img{animation-play-state:running}
 }
+
+/* =========================================================
+   Ronda 30 (móvil): la tarjeta de suite completa abre la suite; flecha ↗ junto al título;
+   el botón negro es Reservar; títulos más grandes; logo del pie arriba del divisor
+   ========================================================= */
+@media (max-width:640px){
+  .rejilla .suite{position:relative}
+  .rejilla .suite .suite__nombre{position:static}
+  .rejilla .suite .suite__nombre::before{display:none}
+  .rejilla .suite .suite__nombre::after{content:"";position:absolute;inset:0;z-index:1}
+  .rejilla .suite .suite__media{position:relative;z-index:2}
+  .rejilla .suite h2{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    font-size:clamp(1.75rem,8vw,2.1rem);line-height:1.08;margin:1.35rem 0 .8rem}
+  .rejilla .suite h2::after{content:"";flex:none;width:22px;height:22px;
+    background:currentColor;-webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat;
+    --flecha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E")}
+  .rejilla .suite .acciones{position:relative;z-index:2}
+  .rejilla .suite .acciones .boton{display:none}
+  .rejilla .suite .acciones .liga{display:block;text-align:center;background:var(--tinta);color:var(--marfil);
+    padding:1.15rem 1.5rem;min-height:54px;font-size:.72rem;letter-spacing:.28em;margin:0}
+  .rejilla .suite .acciones .liga::after{display:none}
+  .rejilla .suite .acciones .liga::before{display:none}
+
+  .pie-sitio::after{display:none}
+  .pie::after{content:"";grid-column:1/-1;display:block;width:100%;aspect-ratio:900/125;margin-top:clamp(1rem,5vw,1.75rem);
+    background:url("logo-mi-otra-casa.svg") center/contain no-repeat}
+}
+@media (max-width:640px){
+  .rejilla .suite .acciones{align-items:stretch}
+  .rejilla .suite .acciones .liga{width:100%;align-self:stretch;box-sizing:border-box}
+  .rejilla .suite h2::after{width:26px;height:26px}
+}
+@media (max-width:640px){
+  .pie::after{grid-row:4}
+  .acerca{gap:2.5rem}
+}
