@@ -2550,3 +2550,42 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .sangra.sangra--on{--x:1}
 }
 @media (prefers-reduced-motion:reduce){.sangra{transition:none}}
+
+/* Ronda 19: reservar (cómo nos conociste, promoción, pago) */
+.campo .opcional{text-transform:none;letter-spacing:0;color:var(--piedra);font-size:.95em}
+.resumen .nota--pago{padding-top:1.1rem;border-top:1px solid var(--filete);line-height:1.6}
+.resumen .nota--pago b{display:block;font-weight:500;color:var(--tinta);margin-bottom:.2rem;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+/* La franja de promesas sin filetes: más ligera bajo el primer párrafo */
+.promesas{border:0!important;max-width:1100px;margin-left:auto;margin-right:auto;column-gap:clamp(1.5rem,4vw,3.5rem)}
+.promesas li,.promesas li:first-child{border:0!important;padding:.4rem 0}
+.promesas b{font-size:clamp(1.3rem,2vw,1.65rem)}
+.promesas span{font-size:.97rem;color:var(--piedra)}
+.promesa__icono{width:26px;height:26px;stroke-width:1}
+
+/* Ronda 19: CTA de casa completa — foto clara a sangre y tarjeta marfil centrada */
+.cierre--tarjeta{display:grid;place-items:center;min-height:clamp(600px,92svh,940px);padding:clamp(4rem,9vw,7rem) var(--gutter)}
+.cierre--tarjeta::after{background:linear-gradient(180deg,rgba(20,20,18,.08),rgba(20,20,18,0) 40%,rgba(20,20,18,.12))}
+.cierre--tarjeta .cierre__marco{position:absolute;inset:0;z-index:0}
+.cierre--tarjeta .cierre__fondo{filter:saturate(1.05) brightness(1.03)}
+.cierre--tarjeta .cierre__txt{grid-area:1/1;position:relative;z-index:2;width:min(100%,600px);margin:0;text-align:center;color:var(--tinta);
+  background:rgba(250,248,243,.9);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  padding:clamp(2.4rem,5vw,3.8rem) clamp(1.6rem,5vw,3.6rem);box-shadow:0 30px 80px -30px rgba(20,20,18,.35)}
+.cierre--tarjeta h2,.cierre--tarjeta p{text-shadow:none}
+.cierre--tarjeta h2{color:var(--tinta);font-size:clamp(2.3rem,4.4vw,3.6rem);margin:.9rem 0 1rem}
+.cierre--tarjeta h2 em{display:block}
+.cierre--tarjeta p{color:var(--texto)!important;margin-inline:auto}
+.cierre--tarjeta .cierre__dato{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--piedra)!important;margin:0}
+.cierre--tarjeta .cierre__acciones{justify-content:center}
+.cierre--tarjeta .liga{color:var(--tinta)}
+@media (max-width:640px){.cierre--tarjeta{min-height:0;padding:clamp(9rem,40vw,14rem) var(--gutter) var(--gutter)}}
+
+/* Casa completa: transición de fotos sin golpe. La foto que sale conserva su movimiento mientras se desvanece. */
+.portada--completa .slide{transition:opacity 2.4s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+  .portada--completa .slide.es-saliente .fondo{animation:casa-kb 11s cubic-bezier(.25,.1,.25,1) both}
+  .portada--completa .slide:nth-child(even).es-saliente .fondo{animation-name:casa-kb-b}
+  .portada--completa .slide.es-visible .fondo{animation-duration:11s}
+}
+.portada--completa .slide__pie{transition:opacity 1.2s ease .9s,translate 1.6s var(--lento) .9s}
+.portada--completa .slide.es-saliente .slide__pie{transition:opacity .8s ease}
+.cierre--tarjeta{grid-template:minmax(0,1fr)/minmax(0,1fr)!important;align-items:center;justify-items:center}

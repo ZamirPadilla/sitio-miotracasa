@@ -6,7 +6,7 @@ Location: Mexico
 /* CLIENT */
 Mi Otra Casa (MOC), boutique hotel
 Calle Marlin 18, Sayulita, Nayarit, Mexico
-Contact: booking@miotracasa.mx
+Contact: contact@miotracasa.mx
 Instagram: @miotracasa
 
 /* THANKS */
