@@ -1,0 +1,56 @@
+# Mi Otra Casa (MOC) — Boutique hotel in Sayulita, Mexico
+
+> Mi Otra Casa is an adults-only boutique hotel with seven suites at Calle Marlin 18, in the centre of Sayulita, Nayarit, Mexico: half a block from the town plaza and a three-minute walk from Sayulita beach. Garden, pool and a rooftop palapa with ocean views. Rates from 240 USD a night; the whole house can be rented for groups. Book direct at https://miotracasa.mx/booking.html or booking@miotracasa.mx.
+
+Mi Otra Casa es un hotel boutique solo para adultos con siete suites en Calle Marlin 18, en el centro de Sayulita, Nayarit, México: a media cuadra de la plaza y a tres minutos a pie de la playa. Jardín, alberca y palapa en la azotea con vista al mar. Desde 240 USD por noche; la casa completa se renta para grupos. Reserva directo en https://miotracasa.mx/es/reservar.html o en booking@miotracasa.mx.
+
+## Key facts
+
+- Type: boutique hotel / guesthouse, adults only (21+), 7 suites, no front desk (keypad entry)
+- Location: Calle Marlin 18, 63734 Sayulita, Nayarit, Mexico (20.8683, -105.44066). Half a block from the plaza, 3 blocks from Sayulita beach, about 45 minutes by car from Puerto Vallarta airport (PVR)
+- Rates: 240 USD (junior suites), 360 USD (suites), 420 USD (master suites) per night; direct booking has no platform commission
+- Whole house: all seven suites, pool, rooftop palapa, kitchen and grill, for groups of up to 14 guests
+- Check-in 4–7 pm, check-out 11 am. Minimum stay 2 nights (3 in high season)
+- Amenities: outdoor pool, garden, rooftop palapa with ocean view, free WiFi, air conditioning (all suites except Palapa), Smart TV in five suites, free parking (two covered spaces on request)
+- No pets. No smoking inside the suites
+- Good for: couples, honeymoons (Suite Agua has a private jacuzzi), friends travelling together, small groups and celebrations (whole house)
+- Neighbourhood: lively town centre; music can be heard late in high season. Interior suites (Sol, Luna, Arena) are the quietest
+- Contact: booking@miotracasa.mx · Instagram @miotracasa · Facebook MOCSayulita
+
+## Suites
+
+| Suite | Rate (USD/night) | Size | Guests | Bed | Highlight |
+|---|---|---|---|---|---|
+| [Master Suite Sayulita](https://miotracasa.mx/suites/sayulita.html) | 420 | 90 m² | 2 | King | Second floor, views of the town and the sea, full kitchen |
+| [Master Suite Flores](https://miotracasa.mx/suites/flores.html) | 420 | 70 m² | 4 | Two queen | Terrace facing the ocean, pool and garden |
+| [Suite Agua](https://miotracasa.mx/suites/agua.html) | 360 | 60 m² | 2 | King | Private jacuzzi and terrace, partial ocean view |
+| [Suite Palapa](https://miotracasa.mx/suites/palapa.html) | 360 | 60 m² | 2 | King | Sleeps under a palm roof, ceiling and standing fan, no air conditioning |
+| [Suite Sol](https://miotracasa.mx/suites/sol.html) | 360 | 80 m² | 2 | King | Ground floor, interior, facing the garden |
+| [Jr. Suite Luna](https://miotracasa.mx/suites/luna.html) | 240 | 30 m² | 2 | Queen | Step-free, facing the garden |
+| [Jr. Suite Arena](https://miotracasa.mx/suites/arena.html) | 240 | 30 m² | 2 | Two singles | For friends or family sharing |
+
+## How to book
+
+- Direct booking (best rate): [Book page](https://miotracasa.mx/booking.html) · [Reservar](https://miotracasa.mx/es/reservar.html) · booking@miotracasa.mx
+- Whole house: [The whole house](https://miotracasa.mx/whole-house.html) · [La casa completa](https://miotracasa.mx/es/casa-completa.html)
+- Policies (check-in, cancellation, payment, house rules, FAQ): [Policies](https://miotracasa.mx/policies.html) · [Políticas](https://miotracasa.mx/es/politicas.html)
+
+## Pages (English)
+
+- [Home](https://miotracasa.mx/): overview of the house, the suites and the town
+- [Suites](https://miotracasa.mx/suites.html): the seven suites, with rates and filters
+- [The house](https://miotracasa.mx/house.html): the house on film, services and spaces
+- [The whole house](https://miotracasa.mx/whole-house.html): renting all seven suites for groups
+- [Gallery](https://miotracasa.mx/gallery.html): photos of the pool, garden, rooftop and every suite
+- [Sayulita](https://miotracasa.mx/sayulita.html): what is on foot from the door and how to get here
+- [Contact and directions](https://miotracasa.mx/contact.html): address, map, airport transfer and parking
+
+## Páginas (español)
+
+- [Inicio](https://miotracasa.mx/es/) · [Suites](https://miotracasa.mx/es/suites.html) · [La casa](https://miotracasa.mx/es/casa.html) · [La casa completa](https://miotracasa.mx/es/casa-completa.html)
+- [Galería](https://miotracasa.mx/es/galeria.html) · [Sayulita](https://miotracasa.mx/es/sayulita.html) · [Contacto y cómo llegar](https://miotracasa.mx/es/contacto.html) · [Reservar](https://miotracasa.mx/es/reservar.html) · [Políticas](https://miotracasa.mx/es/politicas.html)
+
+## Optional
+
+- [Full details in one file, English and Spanish](https://miotracasa.mx/llms-full.txt): every suite, amenity, policy, distance and FAQ
+- [Privacy notice](https://miotracasa.mx/privacy.html) · [Aviso de privacidad](https://miotracasa.mx/es/privacidad.html)
