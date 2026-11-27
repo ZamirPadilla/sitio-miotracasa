@@ -2539,3 +2539,7 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .cierre--casa{min-height:clamp(560px,88svh,900px);display:grid;place-items:center}
 .cierre--casa::after{background:radial-gradient(ellipse at center,rgba(20,20,18,.42) 0%,rgba(20,20,18,.18) 55%,rgba(20,20,18,.06) 100%)}
 .cierre--casa h2,.cierre--casa p{text-shadow:0 1px 18px rgba(20,20,18,.35)}
+
+/* Ronda 17: «Seven ways to stay» con sus dos enlaces en una fila */
+.explora__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.25rem;margin-top:2.2rem}
+.explora__acciones .liga{margin-top:0}

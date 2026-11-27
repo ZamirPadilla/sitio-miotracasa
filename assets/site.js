@@ -910,7 +910,7 @@
         b.addEventListener('click', function () { mostrar(j, true); });
         li.appendChild(b); lista.appendChild(li); return b;
       });
-      var ref = columna.querySelector(':scope > .liga') || columna.querySelector('.explora__contador');
+      var ref = columna.querySelector(':scope > .explora__acciones, :scope > .liga') || columna.querySelector('.explora__contador');
       columna.insertBefore(guia, ref); columna.insertBefore(lista, ref);
     }
     var pintarGuia = function (n) {
