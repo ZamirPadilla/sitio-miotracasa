@@ -900,6 +900,34 @@
     document.querySelectorAll(sel).forEach(function (el) { el.classList.add('zoom-vivo'); io.observe(el); });
   }
 
+
+  /* ---------- Película de la casa: pantalla completa (en teléfono gira a horizontal cuando se puede) ---------- */
+  function iniciarPantallaCompleta() {
+    var boton = document.querySelector('.pelicula__completa');
+    var video = document.querySelector('.pelicula__video');
+    if (!boton || !video) { return; }
+    var puede = video.requestFullscreen || video.webkitRequestFullscreen || video.webkitEnterFullscreen;
+    if (!puede) { boton.hidden = true; return; }
+    boton.addEventListener('click', function () {
+      if (video.paused) { video.play().catch(function () {}); }
+      var girar = function () {
+        if (screen.orientation && screen.orientation.lock) { screen.orientation.lock('landscape').catch(function () {}); }
+      };
+      if (video.requestFullscreen) {
+        video.requestFullscreen().then(girar).catch(function () { if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); } });
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen(); girar();
+      } else {
+        video.webkitEnterFullscreen();   // iPhone: reproductor nativo; al girar el teléfono se ve horizontal
+      }
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (e) {}
+      }
+    });
+  }
+
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
   function iniciarMapa() {
     var caja = document.getElementById('mapa-caja');
@@ -1424,7 +1452,7 @@
     pintar();
   }
 
-  [iniciarSizes, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
+  [iniciarSizes, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
    iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
     try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
   });
