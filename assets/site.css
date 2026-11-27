@@ -2891,3 +2891,4 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 /* CTA con tarjeta: en teléfono la tarjeta queda centrada sobre la foto */
 @media (max-width:640px){.cierre--tarjeta{padding:clamp(4rem,18vw,5.5rem) var(--gutter)!important;min-height:0}}
 @media (max-width:640px){.mapa-pie{text-align:center!important;display:flex;justify-content:center}}
+@media (max-width:1000px){.cierre--una .cierre__fotos{margin-inline:0!important}}

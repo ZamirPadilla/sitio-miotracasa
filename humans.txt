@@ -13,7 +13,7 @@ Instagram: @miotracasa
 The house and its team in Sayulita.
 
 /* SITE */
-Last update: 2026/11/26
+Last update: 2026/11/27
 Languages: English, Español
 Standards: HTML5, CSS3, JavaScript (no frameworks), Schema.org JSON-LD, Open Graph
 Accessibility: WCAG 2.1 AA as reference; reduced-motion respected
