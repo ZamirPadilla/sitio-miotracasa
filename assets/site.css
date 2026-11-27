@@ -2543,3 +2543,10 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 /* Ronda 17: «Seven ways to stay» con sus dos enlaces en una fila */
 .explora__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.25rem;margin-top:2.2rem}
 .explora__acciones .liga{margin-top:0}
+
+/* Ronda 18: la foto se extiende de una vez al llegar al bloque (transición), sin seguir el scroll */
+@media (min-width:1001px){
+  .sangra{--x:0;transition:margin 1.4s cubic-bezier(.45,.05,.15,1)}
+  .sangra.sangra--on{--x:1}
+}
+@media (prefers-reduced-motion:reduce){.sangra{transition:none}}

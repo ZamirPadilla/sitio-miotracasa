@@ -1215,23 +1215,29 @@
     var mq = window.matchMedia('(min-width: 1001px)');
     var ultimoY = window.scrollY;
 
+    // ronda 18: el crecimiento ya no sigue el avance del scroll (temblaba con cada movimiento).
+    // Al llegar al bloque la foto se extiende de una vez con una transición CSS y se queda quieta;
+    // solo regresa si el bloque sale claramente de la pantalla por abajo (histéresis).
     var pintar = function (y) {
       ultimoY = y;
       var vh = window.innerHeight;
       items.forEach(function (it) {
         if (!it.el.classList.contains('sangra')) { return; }
-        var top = it.arriba - y;                       // posición de la foto según el scroll suavizado
-        var x = menosMovimiento ? 1 : Math.min(1, Math.max(0, (vh * 0.98 - top) / (vh * 0.8)));
-        x = x * x * (3 - 2 * x);
-        it.el.style.setProperty('--x', x.toFixed(4));
-        if (x > 0.98 && !it.listo) { it.listo = true; if (window.__mocAjustarSizes) { window.__mocAjustarSizes(); } }
+        var top = it.arriba - y;
+        var abierta = it.el.classList.contains('sangra--on');
+        if (!abierta && (menosMovimiento || top < vh * 0.62)) {
+          it.el.classList.add('sangra--on');
+          if (!it.listo) { it.listo = true; setTimeout(function () { if (window.__mocAjustarSizes) { window.__mocAjustarSizes(); } }, 1500); }
+        } else if (abierta && !menosMovimiento && top > vh * 1.02) {
+          it.el.classList.remove('sangra--on');
+        }
       });
     };
 
     var medir = function () {
       items.forEach(function (it) {
         var e = it.el;
-        e.classList.remove('sangra', 'sangra--der', 'sangra--izq');
+        e.classList.remove('sangra', 'sangra--der', 'sangra--izq', 'sangra--on');
         e.style.removeProperty('--alto'); e.style.removeProperty('--sangrado'); e.style.removeProperty('--x');
         it.listo = false;
         if (!mq.matches) { return; }
@@ -1246,7 +1252,8 @@
       pintar(ultimoY);
     };
 
-    scrollSuave(pintar);
+    var pendiente = false;
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(function () { pendiente = false; pintar(window.scrollY); }); } }, { passive: true });
     var t = null;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(medir, 200); });
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(medir); }
