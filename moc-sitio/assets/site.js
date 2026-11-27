@@ -928,6 +928,20 @@
     });
   }
 
+
+  /* ---------- Contacto: formulario de dudas. Mientras no haya destino real (Brevo/Formspree), arma un correo ---------- */
+  function iniciarDudas() {
+    var form = document.getElementById('form-duda');
+    if (!form || form.action.indexOf('REEMPLAZAR') === -1) { return; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
+      var asunto = texto('Pregunta desde el sitio: ', 'Question from the website: ') + v('nombre');
+      var cuerpo = [texto('Nombre: ', 'Name: ') + v('nombre'), texto('Correo: ', 'Email: ') + v('correo'), '', v('duda')].join('\n');
+      location.href = 'mailto:contact@miotracasa.mx?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+    });
+  }
+
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
   function iniciarMapa() {
     var caja = document.getElementById('mapa-caja');
@@ -1452,7 +1466,7 @@
     pintar();
   }
 
-  [iniciarSizes, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
+  [iniciarSizes, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
    iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
     try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
   });

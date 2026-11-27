@@ -2892,3 +2892,32 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 @media (max-width:640px){.cierre--tarjeta{padding:clamp(4rem,18vw,5.5rem) var(--gutter)!important;min-height:0}}
 @media (max-width:640px){.mapa-pie{text-align:center!important;display:flex;justify-content:center}}
 @media (max-width:1000px){.cierre--una .cierre__fotos{margin-inline:0!important}}
+
+/* =========================================================
+   Ronda 34: Contacto — formulario de dudas y preguntas frecuentes
+   ========================================================= */
+.dudas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:start;
+  padding-block:var(--seccion-corta) var(--seccion-corta);border-top:1px solid var(--filete)}
+.dudas__texto p{color:var(--texto);max-width:40ch;margin-top:1rem}
+.dudas .formulario .boton{justify-self:start}
+.faq{padding-block:var(--seccion-corta) var(--seccion);max-width:900px;margin-inline:auto}
+.faq h2{text-align:center;margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.faq__lista{border-top:1px solid var(--filete)}
+.faq__item{border-bottom:1px solid var(--filete)}
+.faq__item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  padding:1.15rem 0;font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.25;color:var(--tinta);min-height:44px}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{content:"";flex:none;width:12px;height:12px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s var(--suave)}
+.faq__item[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.faq__item summary:focus-visible{outline:1px solid var(--tinta);outline-offset:4px}
+.faq__item p{color:var(--texto);padding:0 2.5rem 1.35rem 0;max-width:68ch}
+.faq__mas{text-align:center;margin-top:clamp(1.5rem,3vw,2.25rem)}
+@media (max-width:900px){.dudas{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .dudas .formulario{background:var(--tenue);margin-inline:calc(var(--gutter) * -1);padding:1.75rem var(--gutter) 2rem}
+  .dudas .campo :is(input,textarea){background:#fff;border:1px solid #CFCFCB;border-radius:2px;font-size:17px;min-height:52px;padding:.8rem .9rem;box-sizing:border-box;width:100%}
+  .dudas .campo label{font-size:.8rem;letter-spacing:.08em;color:var(--tinta);font-weight:500}
+  .dudas .formulario .boton{justify-self:stretch;width:100%;min-height:56px}
+  .faq__item p{padding-right:0}
+}
