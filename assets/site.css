@@ -2703,3 +2703,12 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .cortina .panel .panel__col{padding:0}
   .barra .barra__idiomas{display:none!important}
 }
+
+/* Reservar: la franja de promesas respeta el margen del sitio; en teléfono, divisores entre los tres puntos */
+.promesas{width:min(1100px,calc(100% - var(--gutter) * 2));margin-inline:auto!important}
+@media (max-width:640px){
+  .promesas li{padding:1.1rem 0!important}
+  .promesas li + li{border-top:1px solid var(--filete)!important}
+  .promesas{border-block:1px solid var(--filete)!important}
+  .promesas span{max-width:none}
+}
