@@ -2842,3 +2842,7 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .cierre--duo h2.display:has(em){translate:-.42em 0}
   .cierre--duo .cierre__acciones{justify-content:center;flex-direction:column;align-items:center}
 }
+/* botón de pantalla completa de la película: solo en teléfono */
+.pelicula__completa{display:none}
+@media (max-width:640px){.pelicula__completa{display:inline-flex}}
+.pelicula__video:fullscreen{object-fit:contain;background:#000}
