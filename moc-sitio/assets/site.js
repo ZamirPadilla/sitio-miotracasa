@@ -865,6 +865,41 @@
   }
 
 
+
+  /* ---------- Fotos de cada suite deslizables en teléfono (puntos) y zoom lento automático sin cursor ---------- */
+  function iniciarFotosSuite() {
+    document.querySelectorAll('.suite .foto').forEach(function (foto) {
+      var fotos = foto.querySelectorAll('picture');
+      if (fotos.length < 2) { return; }
+      var puntos = document.createElement('div');
+      puntos.className = 'foto-puntos';
+      puntos.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < fotos.length; i++) { puntos.appendChild(document.createElement('i')); }
+      foto.parentNode.appendChild(puntos);
+      var marcar = function () {
+        var n = Math.round(foto.scrollLeft / Math.max(1, foto.clientWidth));
+        Array.prototype.forEach.call(puntos.children, function (p, j) { p.classList.toggle('activo', j === n); });
+      };
+      var pendiente = false;
+      foto.addEventListener('scroll', function () {
+        if (pendiente) { return; }
+        pendiente = true;
+        requestAnimationFrame(function () { pendiente = false; marcar(); });
+      }, { passive: true });
+      marcar();
+    });
+  }
+
+  function iniciarZoomVivo() {
+    if (menosMovimiento || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) { return; }
+    var sel = '.suite .foto picture,.suite-fotos > a,.galeria-completa figure,.completa__mosaico .rota,.cierre__foto,' +
+              '.carrusel-foto,.servicios-fotos figure,.bloque:not(#suites) > .foto,.tarjeta-exp .foto';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('vivo', e.isIntersecting); });
+    }, { rootMargin: '10% 0px' });
+    document.querySelectorAll(sel).forEach(function (el) { el.classList.add('zoom-vivo'); io.observe(el); });
+  }
+
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
   function iniciarMapa() {
     var caja = document.getElementById('mapa-caja');
@@ -1389,7 +1424,7 @@
     pintar();
   }
 
-  [iniciarSizes, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
+  [iniciarSizes, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
    iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
     try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
   });
