@@ -130,13 +130,13 @@
           <select id="suite" name="suite" aria-describedby="suite-aviso"
                   data-aviso-flores="Para 3 o 4 adultos, la Master Suite Flores. O la casa completa, con las siete suites solo para tu grupo." data-aviso-casa="Para 5 o más adultos, la casa completa: las siete suites, la alberca, la palapa de la azotea y la cocina solo para tu grupo: 14 personas, hasta 18 (150 USD por persona adicional). La tarifa se cotiza aparte." data-aviso-cambio="Cambiamos la suite: {suite} recibe hasta {n} adultos.">
             <option value="">Sin preferencia</option>
-            <option value="sayulita" data-huespedes="2">Master Suite Sayulita · hasta 2 adultos · $420 USD</option>
-            <option value="flores" data-huespedes="4">Master Suite Flores · hasta 4 adultos · $420 USD</option>
-            <option value="agua" data-huespedes="2">Suite Agua · hasta 2 adultos · $360 USD</option>
-            <option value="palapa" data-huespedes="2">Suite Palapa · hasta 2 adultos · $360 USD</option>
-            <option value="sol" data-huespedes="2">Suite Sol · hasta 2 adultos · $360 USD</option>
-            <option value="luna" data-huespedes="2">Jr. Suite Luna · hasta 2 adultos · $240 USD</option>
-            <option value="arena" data-huespedes="2">Jr. Suite Arena · hasta 2 adultos · $240 USD</option>
+            <option value="sayulita" data-huespedes="2" data-tarifa="420">Master Suite Sayulita · hasta 2 adultos · $420 USD</option>
+            <option value="flores" data-huespedes="4" data-tarifa="420">Master Suite Flores · hasta 4 adultos · $420 USD</option>
+            <option value="agua" data-huespedes="2" data-tarifa="360">Suite Agua · hasta 2 adultos · $360 USD</option>
+            <option value="palapa" data-huespedes="2" data-tarifa="360">Suite Palapa · hasta 2 adultos · $360 USD</option>
+            <option value="sol" data-huespedes="2" data-tarifa="360">Suite Sol · hasta 2 adultos · $360 USD</option>
+            <option value="luna" data-huespedes="2" data-tarifa="240">Jr. Suite Luna · hasta 2 adultos · $240 USD</option>
+            <option value="arena" data-huespedes="2" data-tarifa="240">Jr. Suite Arena · hasta 2 adultos · $240 USD</option>
             <option value="casa-completa" data-huespedes="18">La casa completa · 7 suites, 14 personas (hasta 18)</option>
           </select></p>
       </div>
@@ -171,6 +171,16 @@
         <div><dt>Noches</dt><dd id="r-noches"></dd></div>
         <div><dt>Suite</dt><dd id="r-suite"></dd></div>
       </dl>
+      <div class="cotiza" id="cotiza" aria-live="polite" hidden>
+        <p class="cotiza__titulo">Estimado de tu estancia</p>
+        <dl>
+          <div><dt id="c-base-l"></dt><dd id="c-base"></dd></div>
+          <div class="cotiza__total"><dt>Total estimado</dt><dd id="c-total"></dd></div>
+          <div><dt>Anticipo para confirmar</dt><dd id="c-anticipo"></dd></div>
+          <div><dt>Pagando con tarjeta (+25%)</dt><dd id="c-tarjeta"></dd></div>
+        </dl>
+        <p class="nota cotiza__nota" id="c-nota">Estimado con la tarifa base. La casa confirma el precio final para tus fechas.</p>
+      </div>
       <p class="nota" id="r-aviso">Estancia mínima de tres noches, por suite o casa completa.</p>
       <p class="nota nota--pago"><b>Pago</b> Transferencia, o tarjeta (American Express, Visa, Mastercard, Diners Club) sumando el 25% al total por impuestos (IVA e ISH). Tarifas en USD.</p>
       <p class="nota nota--plazo">Respondemos en menos de 24 horas.</p>

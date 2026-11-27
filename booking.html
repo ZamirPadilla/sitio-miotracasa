@@ -130,13 +130,13 @@
           <select id="suite" name="suite" aria-describedby="suite-aviso"
                   data-aviso-flores="For 3 or 4 adults, Master Suite Flores. Or the whole house, with all seven suites just for your group." data-aviso-casa="For 5 or more adults, the whole house: all seven suites, the pool, the rooftop palapa and the kitchen just for your group: 14 guests, up to 18 (USD 150 per additional person). The rate is quoted separately." data-aviso-cambio="We changed the suite: {suite} sleeps up to {n} adults.">
             <option value="">No preference</option>
-            <option value="sayulita" data-huespedes="2">Master Suite Sayulita · up to 2 adults · $420 USD</option>
-            <option value="flores" data-huespedes="4">Master Suite Flores · up to 4 adults · $420 USD</option>
-            <option value="agua" data-huespedes="2">Suite Agua · up to 2 adults · $360 USD</option>
-            <option value="palapa" data-huespedes="2">Suite Palapa · up to 2 adults · $360 USD</option>
-            <option value="sol" data-huespedes="2">Suite Sol · up to 2 adults · $360 USD</option>
-            <option value="luna" data-huespedes="2">Jr. Suite Luna · up to 2 adults · $240 USD</option>
-            <option value="arena" data-huespedes="2">Jr. Suite Arena · up to 2 adults · $240 USD</option>
+            <option value="sayulita" data-huespedes="2" data-tarifa="420">Master Suite Sayulita · up to 2 adults · $420 USD</option>
+            <option value="flores" data-huespedes="4" data-tarifa="420">Master Suite Flores · up to 4 adults · $420 USD</option>
+            <option value="agua" data-huespedes="2" data-tarifa="360">Suite Agua · up to 2 adults · $360 USD</option>
+            <option value="palapa" data-huespedes="2" data-tarifa="360">Suite Palapa · up to 2 adults · $360 USD</option>
+            <option value="sol" data-huespedes="2" data-tarifa="360">Suite Sol · up to 2 adults · $360 USD</option>
+            <option value="luna" data-huespedes="2" data-tarifa="240">Jr. Suite Luna · up to 2 adults · $240 USD</option>
+            <option value="arena" data-huespedes="2" data-tarifa="240">Jr. Suite Arena · up to 2 adults · $240 USD</option>
             <option value="casa-completa" data-huespedes="18">The whole house · 7 suites, 14 guests (up to 18)</option>
           </select></p>
       </div>
@@ -171,6 +171,16 @@
         <div><dt>Nights</dt><dd id="r-noches"></dd></div>
         <div><dt>Suite</dt><dd id="r-suite"></dd></div>
       </dl>
+      <div class="cotiza" id="cotiza" aria-live="polite" hidden>
+        <p class="cotiza__titulo">Estimated stay</p>
+        <dl>
+          <div><dt id="c-base-l"></dt><dd id="c-base"></dd></div>
+          <div class="cotiza__total"><dt>Estimated total</dt><dd id="c-total"></dd></div>
+          <div><dt>Deposit to confirm</dt><dd id="c-anticipo"></dd></div>
+          <div><dt>Paying by card (+25%)</dt><dd id="c-tarjeta"></dd></div>
+        </dl>
+        <p class="nota cotiza__nota" id="c-nota">Estimate at the base rate. The house confirms the final price for your dates.</p>
+      </div>
       <p class="nota" id="r-aviso">Three-night minimum, for a suite or the whole house.</p>
       <p class="nota nota--pago"><b>Payment</b> Bank transfer, or card (American Express, Visa, Mastercard, Diners Club) adding 25% to the total for taxes (IVA/VAT and ISH). Rates in USD.</p>
       <p class="nota nota--plazo">We reply in under 24 hours.</p>

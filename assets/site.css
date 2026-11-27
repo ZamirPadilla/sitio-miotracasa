@@ -2934,3 +2934,16 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   html:has(.cortina.abierta) .whatsapp-flotante{opacity:0;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.whatsapp-flotante{transition:none}}
+
+/* Ronda 36: estimado de la estancia en Reservar */
+.cotiza{margin-top:1.4rem;padding:1.15rem 1.2rem 1rem;background:var(--marfil);border:1px solid var(--filete)}
+.cotiza[hidden]{display:none}
+.cotiza__titulo{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--piedra);margin:0 0 .8rem;font-weight:500}
+.resumen .cotiza dl{gap:.55rem}
+.resumen .cotiza dl > div{padding-bottom:.55rem}
+.resumen .cotiza dl > div[hidden]{display:none}
+.resumen .cotiza dl > div:last-child{border-bottom:0;padding-bottom:0}
+.cotiza__total dt,.cotiza__total dd{color:var(--tinta)}
+.cotiza__total dd{font-family:var(--serif);font-size:1.45rem;line-height:1}
+.resumen .cotiza__nota{margin-top:.85rem;font-size:.8rem}
+.resumen .nota.aviso-minimo{color:#9B4A2F}
