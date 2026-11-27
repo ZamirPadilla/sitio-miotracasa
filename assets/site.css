@@ -2737,3 +2737,32 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 @keyframes video-entra{from{opacity:0}to{opacity:1}}
 /* Suites en teléfono: filtros al centro */
 @media (max-width:640px){.filtros{justify-content:safe center}}
+
+/* =========================================================
+   Ronda 29: tarjetas de suites al estilo galería en teléfono; zoom lento automático sin cursor
+   ========================================================= */
+.suite .foto .foto__extra{display:none}
+.foto-puntos{display:none}
+@media (max-width:640px){
+  .suite__media{margin-inline:calc(var(--gutter) * -1)}
+  .suite .foto{display:flex;aspect-ratio:1/1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .suite .foto::-webkit-scrollbar{display:none}
+  .suite .foto picture,.suite .foto .foto__extra{display:block;position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+  .suite .foto img,.suite .foto .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+  .foto-puntos{display:flex;justify-content:center;gap:6px;position:absolute;left:0;right:0;bottom:.9rem;z-index:2;pointer-events:none}
+  .foto-puntos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 6px rgba(0,0,0,.25);transition:background .3s,transform .3s}
+  .foto-puntos i.activo{background:#fff;transform:scale(1.15)}
+  /* metros, adultos y cama en un solo renglón */
+  .suite .datos{flex-direction:row;flex-wrap:nowrap;gap:0;white-space:nowrap;font-size:.86rem}
+  .suite .datos span{padding:0 .75rem}
+  .suite .datos span:first-child{padding-left:0}
+  .suite .datos span + span{border-left:1px solid var(--filete)}
+}
+/* sin cursor (teléfono/tableta): las fotos respiran solas, despacio y sin saltos */
+@keyframes zoom-vivo{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .zoom-vivo{overflow:hidden}
+  .zoom-vivo img{animation:zoom-vivo 14s ease-in-out infinite alternate;animation-play-state:paused;transition:none!important}
+  .zoom-vivo.vivo img{animation-play-state:running}
+}
