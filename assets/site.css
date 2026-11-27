@@ -2861,3 +2861,28 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .mapa-caja,.mapa-estatica{margin-inline:calc(var(--gutter) * -1)!important}
 }
 @media (max-width:640px){.mapa{display:block}}
+
+/* =========================================================
+   Ronda 33: filtros de la galería como tabs (sin «Áreas» / «Suites»), sin relleno y con borde gris claro
+   ========================================================= */
+.filtros-galeria{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.55rem!important;
+  max-width:980px;margin-inline:auto;padding-inline:var(--gutter)}
+.filtros-galeria__fila,.filtros-galeria__opciones{display:contents!important}
+.filtros-galeria__rotulo{display:none!important}
+.filtros-galeria button{min-height:42px;padding:.55rem 1.05rem!important;border:1px solid #DEDEDA!important;background:transparent;
+  font-size:.92rem!important;color:var(--texto)!important;transition:border-color .3s,color .3s}
+.filtros-galeria button::after{display:none!important}
+.filtros-galeria button:hover{border-color:var(--piedra)!important;color:var(--tinta)!important}
+.filtros-galeria button[aria-pressed="true"]{border-color:var(--tinta)!important;color:var(--tinta)!important}
+@media (max-width:640px){
+  .filtros-galeria{gap:.45rem!important}
+  .filtros-galeria button{min-height:40px;padding:.5rem .85rem!important;font-size:.88rem!important}
+}
+.filtros-galeria{max-width:1240px}
+/* galería en teléfono: miniaturas cuadradas en dos columnas */
+@media (max-width:640px){
+  .galeria-completa{columns:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .galeria-completa figure{margin:0;aspect-ratio:1/1}
+  .galeria-completa figure picture{display:block;width:100%;height:100%}
+  .galeria-completa img{width:100%;height:100%!important;object-fit:cover}
+}
