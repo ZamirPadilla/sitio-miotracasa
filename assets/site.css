@@ -2731,3 +2731,9 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   #form-reserva .casilla input[type="checkbox"]{width:22px;height:22px}
   #form-reserva .boton{justify-self:stretch;width:100%;min-height:56px;font-size:.78rem}
 }
+
+/* Ronda 28: los videos de portada entran con fundido, sin escalar (escalar un video en reproducción tiembla en el iPhone) */
+.portada--interior video.fondo{transform:none;animation:video-entra 1.2s ease both}
+@keyframes video-entra{from{opacity:0}to{opacity:1}}
+/* Suites en teléfono: filtros al centro */
+@media (max-width:640px){.filtros{justify-content:safe center}}
