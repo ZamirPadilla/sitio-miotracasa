@@ -2834,3 +2834,4 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
     margin-top:clamp(.5rem,3vw,1rem);background-origin:content-box;background-clip:content-box}
 }
 @media (max-width:640px){.completa__lead{text-align:center;margin-inline:auto}}
+@media (max-width:640px){.pie-sitio{padding-bottom:calc(.75rem + env(safe-area-inset-bottom) * .6)}}
