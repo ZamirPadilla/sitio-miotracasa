@@ -2828,3 +2828,8 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 @media (hover:none) and (prefers-reduced-motion:no-preference){
   .zoom-vivo img{animation-duration:9s!important;animation-timing-function:cubic-bezier(.45,.05,.55,.95)!important}
 }
+/* divisor arriba del logo del pie (móvil) */
+@media (max-width:640px){
+  .pie::after{box-sizing:content-box;border-top:1px solid var(--filete);padding-top:clamp(1.75rem,8vw,2.25rem);
+    margin-top:clamp(.5rem,3vw,1rem);background-origin:content-box;background-clip:content-box}
+}
