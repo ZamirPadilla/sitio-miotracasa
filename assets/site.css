@@ -2653,3 +2653,25 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .resenas h2{font-size:clamp(2.2rem,9.4vw,2.6rem);line-height:1.05}
 }
 @media (max-width:640px){.portada--inicio h1.cartel{line-height:1.02}}
+
+/* =========================================================
+   Ronda 22: flechas sobre fotos discretas y sombra suave en títulos sobre imagen
+   ========================================================= */
+.explora .explora__ant,.explora .explora__sig{
+  background:rgba(255,255,255,.08)!important;color:#fff;
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  border:1px solid rgba(255,255,255,.22);
+  width:42px;height:42px;margin-top:-21px;
+  transition:opacity .35s ease,background .35s ease,border-color .35s ease}
+.explora .explora__ant svg,.explora .explora__sig svg{width:17px;height:17px;stroke-width:1.1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+.explora .explora__ant:hover,.explora .explora__sig:hover{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.4)}
+@media (hover:none),(max-width:640px){
+  .explora .explora__ant,.explora .explora__sig{width:36px;height:36px;margin-top:-18px;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)}
+  .explora .explora__ant{left:.75rem}.explora .explora__sig{right:.75rem}
+  .explora .explora__ant svg,.explora .explora__sig svg{width:15px;height:15px}
+}
+
+/* títulos y textos sobre fotos o video: sombra muy discreta y bien difuminada */
+.portada h1,.portada .rotulo,.portada .baja,.portada--inicio .txt .rotulo,.suite-portada h1,.suite-portada .rotulo,
+.bloque .explora .explora__rotulo b,.bloque .explora .explora__rotulo span,.slide__pie,.say-intro h1,.say-intro h2,.say-intro p{
+  text-shadow:0 0 1px rgba(20,20,18,.06),0 2px 18px rgba(20,20,18,.16),0 4px 56px rgba(20,20,18,.2)!important}
