@@ -2823,3 +2823,8 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .mosaico-casa{margin-inline:0!important}
   .mosaico-casa .galeria--mosaico{margin-inline:calc(var(--gutter) * -.5)!important}
 }
+/* zoom automático más perceptible: de 1 a 1.13 en 9 s, ida y vuelta, sin saltos */
+@keyframes zoom-vivo{from{transform:scale(1)}to{transform:scale(1.13)}}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .zoom-vivo img{animation-duration:9s!important;animation-timing-function:cubic-bezier(.45,.05,.55,.95)!important}
+}
