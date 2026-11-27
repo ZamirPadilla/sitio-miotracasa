@@ -2606,15 +2606,13 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .barra .reservar{display:none}
   .barra__idiomas{display:inline-flex!important}
 
-  /* hero del home: el video llena la parte de arriba y se funde en negro con una sombra discreta */
+  /* hero del home: el video a todo lo alto, sin relleno negro ni sombra (solo la franja suave de la barra) */
   .portada--inicio{background:#000}
-  .portada--inicio video.fondo{object-fit:cover;object-position:50% 50%;top:0;bottom:auto;height:74%}
-  .portada--inicio::after{z-index:1;background:linear-gradient(180deg,
-    rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 44%,rgba(0,0,0,.18) 54%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.88) 70%,#000 75%,#000 100%)}
+  .portada--inicio video.fondo{object-fit:cover;object-position:50% 50%}
   /* textos centrados respecto a la pantalla completa */
-  html.js body:has(main > .portada:first-child) .portada--inicio{height:100svh}
+  html.js body:has(main > .portada:first-child) .portada--inicio{height:94svh}
   .portada--inicio{padding:0 var(--gutter)}
-  .portada--inicio .txt{width:100%;max-width:none;text-align:center;margin-bottom:14svh}
+  .portada--inicio .txt{width:100%;max-width:none;text-align:center;margin:0}
   .portada--inicio h1.cartel{display:block;margin-inline:auto}
   .portada--inicio h1.cartel > span,.portada--inicio h1.cartel > span + span{display:block;text-align:center;padding:0}
   .portada--inicio .txt .rotulo{text-align:center;margin-right:0;margin-left:.32em}
@@ -2675,3 +2673,13 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .portada h1,.portada .rotulo,.portada .baja,.portada--inicio .txt .rotulo,.suite-portada h1,.suite-portada .rotulo,
 .bloque .explora .explora__rotulo b,.bloque .explora .explora__rotulo span,.slide__pie,.say-intro h1,.say-intro h2,.say-intro p{
   text-shadow:0 0 1px rgba(20,20,18,.06),0 2px 18px rgba(20,20,18,.16),0 4px 56px rgba(20,20,18,.2)!important}
+
+/* Ronda 23 (móvil): «Take the whole house» centrado como conjunto y más aire en sus razones */
+@media (max-width:640px){
+  .completa h2{text-align:center;translate:-.4em 0}
+  .completa__razones{margin-top:2.75rem;margin-bottom:1.25rem}
+  .completa__acciones{margin-top:2.75rem}
+}
+@media (max-width:640px){.portada--inicio{padding-block:0!important}}
+/* divisor entre la descripción y las cuatro razones de la casa completa */
+.completa__razones{border-top:1px solid var(--filete);padding-top:clamp(1.6rem,2.4vw,2rem)}
