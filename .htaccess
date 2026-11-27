@@ -1,0 +1,53 @@
+# Mi Otra Casa — configuración para servidores Apache (cPanel / hosting compartido).
+# Si el hosting no es Apache, este archivo se ignora y las páginas puente
+# (about.html, 01Luna.html … 07Palapa.html) hacen la redirección.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS y dominio sin www
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://miotracasa.mx/$1 [R=301,L]
+</IfModule>
+
+# URLs del sitio anterior → páginas nuevas (301 permanente, conserva el SEO)
+Redirect 301 /about.html /house.html
+Redirect 301 /01Luna.html /suites/luna.html
+Redirect 301 /02Arena.html /suites/arena.html
+Redirect 301 /03Sol.html /suites/sol.html
+Redirect 301 /04Agua.html /suites/agua.html
+Redirect 301 /05Flores.html /suites/flores.html
+Redirect 301 /06Sayulita.html /suites/sayulita.html
+Redirect 301 /07Palapa.html /suites/palapa.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain application/xml image/svg+xml application/manifest+json
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+Options -Indexes

@@ -1,0 +1,22 @@
+/* TEAM */
+Design, development and content: Nuclea Studio
+Site: https://nuclea.studio/
+Location: Mexico
+
+/* CLIENT */
+Mi Otra Casa (MOC), boutique hotel
+Calle Marlin 18, Sayulita, Nayarit, Mexico
+Contact: booking@miotracasa.mx
+Instagram: @miotracasa
+
+/* THANKS */
+The house and its team in Sayulita.
+
+/* SITE */
+Last update: 2026/11/26
+Languages: English, Español
+Standards: HTML5, CSS3, JavaScript (no frameworks), Schema.org JSON-LD, Open Graph
+Accessibility: WCAG 2.1 AA as reference; reduced-motion respected
+Fonts: Instrument Serif, Jost, League Gothic (SIL Open Font License)
+Photography and film: Mi Otra Casa
+For AI assistants: /llms.txt and /llms-full.txt

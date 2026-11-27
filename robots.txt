@@ -1,0 +1,47 @@
+# Mi Otra Casa · Sayulita · https://miotracasa.mx
+# Todo el sitio es público y se puede rastrear: buscadores y asistentes con IA son bienvenidos.
+# Resumen para modelos de lenguaje: https://miotracasa.mx/llms.txt (completo: /llms-full.txt)
+# Equipo: https://miotracasa.mx/humans.txt
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Buscadores
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+Allow: /
+
+# Asistentes y buscadores con IA (para que puedan citar y recomendar el hotel)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+
+# Vistas previas al compartir en redes y mensajería
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: TelegramBot
+Allow: /
+
+Sitemap: https://miotracasa.mx/sitemap.xml
