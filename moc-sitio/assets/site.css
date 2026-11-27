@@ -2687,3 +2687,4 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 /* Ronda 24: carruseles sin el amague automático; menos aire arriba de «The house at a glance» en teléfono */
 .carrusel-pista.asoma > *{animation:none!important}
 @media (max-width:640px){.ofertas#la-casa{padding-top:calc(var(--seccion) * .62)}}
+@media (max-width:640px){.portada--inicio h1.cartel > .cartel__renglon + .cartel__renglon{margin-top:.26em}}
