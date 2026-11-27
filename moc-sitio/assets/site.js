@@ -451,6 +451,14 @@
       cargar(slides[(j + 1) % slides.length]);   // la siguiente se va bajando antes de que toque
       var img = nuevo.querySelector('img');
       var pasar = function () {
+        // la que sale conserva su movimiento mientras se desvanece (sin salto de escala)
+        var sale = slides[actual];
+        if (sale !== nuevo) {
+          sale.classList.add('es-saliente');
+          clearTimeout(sale._t);
+          sale._t = setTimeout(function () { sale.classList.remove('es-saliente'); }, 2600);
+        }
+        nuevo.classList.remove('es-saliente');
         slides[actual].classList.remove('es-visible');
         slides[actual].setAttribute('aria-hidden', 'true');
         nuevo.classList.add('es-visible');
@@ -830,7 +838,7 @@
     pintar();
 
     // Mientras el formulario no tenga destino real (Formspree o motor de reservas), la
-    // solicitud se arma como correo a Booking@miotracasa.mx en vez de enviarse a una URL vacía.
+    // solicitud se arma como correo a contact@miotracasa.mx en vez de enviarse a una URL vacía.
     if (form.action.indexOf('REEMPLAZAR') !== -1) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -844,11 +852,13 @@
           texto('Nombre: ', 'Name: ') + campo('nombre'),
           texto('Correo: ', 'Email: ') + campo('correo'),
           texto('Teléfono: ', 'Phone: ') + (campo('telefono') || texto('Sin teléfono', 'No phone')),
+          texto('Cómo nos conoció: ', 'How they heard of us: ') + (form.origen && form.origen.selectedIndex > 0 ? form.origen.options[form.origen.selectedIndex].text : texto('Sin respuesta', 'No answer')),
+          texto('Código de promoción: ', 'Promo code: ') + (campo('promo') || texto('Ninguno', 'None')),
           '',
           campo('mensaje')
         ];
         var asunto = texto('Solicitud de reserva: ', 'Booking request: ') + campo('nombre');
-        location.href = 'mailto:Booking@miotracasa.mx?subject=' + encodeURIComponent(asunto) +
+        location.href = 'mailto:contact@miotracasa.mx?subject=' + encodeURIComponent(asunto) +
                         '&body=' + encodeURIComponent(lineas.join('\n'));
       });
     }
