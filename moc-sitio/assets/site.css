@@ -2835,3 +2835,10 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 }
 @media (max-width:640px){.completa__lead{text-align:center;margin-inline:auto}}
 @media (max-width:640px){.pie-sitio{padding-bottom:calc(.75rem + env(safe-area-inset-bottom) * .6)}}
+/* CTA de casa completa (Suites y similares) centrado en teléfono */
+@media (max-width:640px){
+  .cierre--duo .cierre__txt,.cierre--una .cierre__txt{text-align:center}
+  .cierre--duo .cierre__txt > *{margin-inline:auto}
+  .cierre--duo h2.display:has(em){translate:-.42em 0}
+  .cierre--duo .cierre__acciones{justify-content:center;flex-direction:column;align-items:center}
+}
