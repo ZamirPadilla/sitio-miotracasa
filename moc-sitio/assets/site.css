@@ -2886,3 +2886,5 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .galeria-completa figure picture{display:block;width:100%;height:100%}
   .galeria-completa img{width:100%;height:100%!important;object-fit:cover}
 }
+/* Sayulita móvil: el mapa cierra la sección, sin franja gris debajo */
+@media (max-width:640px){.ubica-say{padding-bottom:0}.ubica .mapa-caja:last-child,.ubica-say .mapa-caja:last-child{margin-bottom:0}}
