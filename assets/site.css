@@ -2833,3 +2833,4 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .pie::after{box-sizing:content-box;border-top:1px solid var(--filete);padding-top:clamp(1.75rem,8vw,2.25rem);
     margin-top:clamp(.5rem,3vw,1rem);background-origin:content-box;background-clip:content-box}
 }
+@media (max-width:640px){.completa__lead{text-align:center;margin-inline:auto}}
