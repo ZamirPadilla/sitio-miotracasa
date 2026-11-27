@@ -854,6 +854,7 @@
           texto('Teléfono: ', 'Phone: ') + (campo('telefono') || texto('Sin teléfono', 'No phone')),
           texto('Cómo nos conoció: ', 'How they heard of us: ') + (form.origen && form.origen.selectedIndex > 0 ? form.origen.options[form.origen.selectedIndex].text : texto('Sin respuesta', 'No answer')),
           texto('Código de promoción: ', 'Promo code: ') + (campo('promo') || texto('Ninguno', 'None')),
+          texto('Estimado mostrado: ', 'Estimate shown: ') + (form.dataset.estimado || texto('Sin estimado', 'No estimate')),
           '',
           campo('mensaje')
         ];
@@ -954,6 +955,66 @@
     };
     window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
     revisar();
+  }
+
+
+  /* ---------- Reservar: estimado en vivo (noches × tarifa base, anticipo, pago con tarjeta, estancia mínima) ---------- */
+  function iniciarCotizador() {
+    var form = document.getElementById('form-reserva'), caja = document.getElementById('cotiza');
+    if (!form || !caja) { return; }
+    var $ = function (id) { return document.getElementById(id); };
+    var aviso = $('r-aviso'), avisoBase = aviso ? aviso.textContent : '';
+    var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US') + ' USD'; };
+    var filas = caja.querySelectorAll('dl > div');
+    var calcular = function () {
+      var op = form.suite.options[form.suite.selectedIndex];
+      var noches = 0;
+      if (form.llegada.value && form.salida.value) {
+        noches = Math.round((new Date(form.salida.value) - new Date(form.llegada.value)) / 86400000);
+      }
+      var adultos = parseInt(form.adultos && form.adultos.value, 10) || 0;
+      form.dataset.estimado = '';
+      if (aviso) { aviso.textContent = avisoBase; aviso.classList.remove('aviso-minimo'); }
+      if (!op || !op.value || noches <= 0) { caja.hidden = true; return; }
+      if (noches < 3) {
+        caja.hidden = true;
+        if (aviso) {
+          aviso.textContent = texto('La estancia mínima es de tres noches. Ajusta tus fechas para ver el estimado.',
+                                    'The minimum stay is three nights. Adjust your dates to see the estimate.');
+          aviso.classList.add('aviso-minimo');
+        }
+        return;
+      }
+      caja.hidden = false;
+      if (op.value === 'casa-completa') {
+        var extra = Math.max(0, adultos - 14);
+        filas.forEach(function (f, i) { f.hidden = i > 0; });
+        $('c-base-l').textContent = texto('Casa completa · ', 'Whole house · ') + noches + texto(' noches', ' nights');
+        $('c-base').textContent = texto('Tarifa bajo cotización', 'Rate on request');
+        $('c-nota').textContent = extra
+          ? texto('Incluye 14 personas; ' + extra + ' adicional(es) a 150 USD por persona. Te enviamos la tarifa para tus fechas.',
+                  'Includes 14 guests; ' + extra + ' additional at USD 150 per person. We send you the rate for your dates.')
+          : texto('Incluye hasta 14 personas. Te enviamos la tarifa para tus fechas.', 'Includes up to 14 guests. We send you the rate for your dates.');
+        form.dataset.estimado = texto('Casa completa, tarifa bajo cotización', 'Whole house, rate on request');
+        return;
+      }
+      filas.forEach(function (f) { f.hidden = false; });
+      var tarifa = parseInt(op.dataset.tarifa, 10) || 0;
+      var total = tarifa * noches;
+      var nochesAnticipo = noches <= 4 ? 1 : (noches <= 8 ? 2 : 3);
+      $('c-base-l').textContent = noches + texto(' noches × ', ' nights × ') + usd(tarifa).replace(' USD', '');
+      $('c-base').textContent = usd(total);
+      $('c-total').textContent = usd(total);
+      $('c-anticipo').textContent = usd(tarifa * nochesAnticipo) + ' (' + nochesAnticipo + texto(nochesAnticipo === 1 ? ' noche)' : ' noches)', nochesAnticipo === 1 ? ' night)' : ' nights)');
+      $('c-tarjeta').textContent = usd(total * 1.25);
+      $('c-nota').textContent = texto('Estimado con la tarifa base. La casa confirma el precio final para tus fechas.',
+                                      'Estimate at the base rate. The house confirms the final price for your dates.');
+      form.dataset.estimado = usd(total) + ' (' + noches + ' × ' + usd(tarifa) + ')' + texto(', anticipo ', ', deposit ') + usd(tarifa * nochesAnticipo);
+    };
+    ['llegada', 'salida', 'suite', 'adultos'].forEach(function (n) {
+      if (form.elements[n]) { form.elements[n].addEventListener('change', calcular); form.elements[n].addEventListener('input', calcular); }
+    });
+    calcular();
   }
 
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
@@ -1481,7 +1542,7 @@
   }
 
   [iniciarSizes, iniciarWhatsapp, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
-   iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
+   iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarCotizador, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
     try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
   });
 })();
