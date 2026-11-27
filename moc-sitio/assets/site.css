@@ -2852,3 +2852,12 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .galeria.galeria--mosaico{grid-auto-rows:44vw}
   .galeria--mosaico figure{height:100%;aspect-ratio:auto!important;margin:0}
 }
+
+/* Ronda 32 (móvil): amenidades ~15% más compactas; mapas cuadrados y de orilla a orilla */
+@media (max-width:640px){
+  .vistazo .servicio,.servicios .lista .item{padding-block:1.25rem}
+  .vistazo .servicio p,.servicios .lista .item p{line-height:1.5}
+  .mapa,.mapa-caja .mapa,.ubica .mapa,.mapa-estatica{aspect-ratio:1/1!important}
+  .mapa-caja,.mapa-estatica{margin-inline:calc(var(--gutter) * -1)!important}
+}
+@media (max-width:640px){.mapa{display:block}}
