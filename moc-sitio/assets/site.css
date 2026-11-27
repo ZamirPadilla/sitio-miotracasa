@@ -2606,15 +2606,15 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   .barra .reservar{display:none}
   .barra__idiomas{display:inline-flex!important}
 
-  /* hero del home: el video completo, sin recortar; el espacio sobrante en negro y los bordes se funden */
+  /* hero del home: el video llena la parte de arriba y se funde en negro con una sombra discreta */
   .portada--inicio{background:#000}
-  .portada--inicio video.fondo{object-fit:contain;object-position:50% 50%}
-  .portada--inicio::after{z-index:1;background:
-    linear-gradient(180deg,#000 0,#000 calc(50% - 28.2vw),rgba(0,0,0,0) calc(50% - 17vw),rgba(0,0,0,0) calc(50% + 17vw),#000 calc(50% + 28.2vw),#000 100%)}
+  .portada--inicio video.fondo{object-fit:cover;object-position:50% 50%;top:0;bottom:auto;height:74%}
+  .portada--inicio::after{z-index:1;background:linear-gradient(180deg,
+    rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 44%,rgba(0,0,0,.18) 54%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.88) 70%,#000 75%,#000 100%)}
   /* textos centrados respecto a la pantalla completa */
   html.js body:has(main > .portada:first-child) .portada--inicio{height:100svh}
   .portada--inicio{padding:0 var(--gutter)}
-  .portada--inicio .txt{width:100%;max-width:none;text-align:center}
+  .portada--inicio .txt{width:100%;max-width:none;text-align:center;margin-bottom:14svh}
   .portada--inicio h1.cartel{display:block;margin-inline:auto}
   .portada--inicio h1.cartel > span,.portada--inicio h1.cartel > span + span{display:block;text-align:center;padding:0}
   .portada--inicio .txt .rotulo{text-align:center;margin-right:0;margin-left:.32em}
@@ -2642,3 +2642,14 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
   #suites .explora{order:4}
   #suites .texto > .explora__acciones{order:5;margin-top:2rem}
 }
+
+/* Ronda 21 (móvil) */
+@media (max-width:1000px){
+  .completa__mosaico{margin-inline:calc(var(--gutter) * -.5)}
+  .say-cabeza .liga{margin-inline:0}
+}
+@media (max-width:640px){
+  .vistazo .servicio{column-gap:22px}
+  .resenas h2{font-size:clamp(2.2rem,9.4vw,2.6rem);line-height:1.05}
+}
+@media (max-width:640px){.portada--inicio h1.cartel{line-height:1.02}}
