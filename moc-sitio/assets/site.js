@@ -991,11 +991,12 @@
         filas.forEach(function (f, i) { f.hidden = i > 0; });
         $('c-base-l').textContent = texto('Casa completa · ', 'Whole house · ') + noches + texto(' noches', ' nights');
         $('c-base').textContent = texto('Tarifa bajo cotización', 'Rate on request');
+        var cargoExtra = extra * 150 * noches;
         $('c-nota').textContent = extra
-          ? texto('Incluye 14 personas; ' + extra + ' adicional(es) a 150 USD por persona. Te enviamos la tarifa para tus fechas.',
-                  'Includes 14 guests; ' + extra + ' additional at USD 150 per person. We send you the rate for your dates.')
+          ? texto('Incluye 14 personas. ' + extra + (extra === 1 ? ' persona adicional' : ' personas adicionales') + ' × 150 USD × ' + noches + ' noches = ' + usd(cargoExtra) + ', además de la tarifa de la casa. Te enviamos la tarifa para tus fechas.',
+                  'Includes 14 guests. ' + extra + (extra === 1 ? ' additional guest' : ' additional guests') + ' × USD 150 × ' + noches + ' nights = ' + usd(cargoExtra) + ', on top of the house rate. We send you the rate for your dates.')
           : texto('Incluye hasta 14 personas. Te enviamos la tarifa para tus fechas.', 'Includes up to 14 guests. We send you the rate for your dates.');
-        form.dataset.estimado = texto('Casa completa, tarifa bajo cotización', 'Whole house, rate on request');
+        form.dataset.estimado = texto('Casa completa, tarifa bajo cotización', 'Whole house, rate on request') + (extra ? texto('; personas adicionales ', '; additional guests ') + usd(cargoExtra) : '');
         return;
       }
       filas.forEach(function (f) { f.hidden = false; });
