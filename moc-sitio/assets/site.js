@@ -843,7 +843,7 @@
     pintar();
 
     // Mientras el formulario no tenga destino real (Formspree o motor de reservas), la
-    // solicitud se arma como correo a contact@miotracasa.mx en vez de enviarse a una URL vacía.
+    // solicitud se arma como correo a sayulita@miotracasa.mx en vez de enviarse a una URL vacía.
     if (form.action.indexOf('REEMPLAZAR') !== -1) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -864,7 +864,7 @@
           campo('mensaje')
         ];
         var asunto = texto('Solicitud de reserva: ', 'Booking request: ') + campo('nombre');
-        location.href = 'mailto:contact@miotracasa.mx?subject=' + encodeURIComponent(asunto) +
+        location.href = 'mailto:sayulita@miotracasa.mx?subject=' + encodeURIComponent(asunto) +
                         '&body=' + encodeURIComponent(lineas.join('\n'));
       });
     }
@@ -944,7 +944,7 @@
       var v = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
       var asunto = texto('Pregunta desde el sitio: ', 'Question from the website: ') + v('nombre');
       var cuerpo = [texto('Nombre: ', 'Name: ') + v('nombre'), texto('Correo: ', 'Email: ') + v('correo'), '', v('duda')].join('\n');
-      location.href = 'mailto:contact@miotracasa.mx?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+      location.href = 'mailto:sayulita@miotracasa.mx?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
     });
   }
 

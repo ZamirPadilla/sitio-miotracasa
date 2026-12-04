@@ -2977,3 +2977,10 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .seccion-sayulita .tarjeta-exp h3{margin-top:clamp(1.4rem,2vw,1.9rem)}
 /* Ronda 39: en desktop la última foto del carrusel termina al ras de la pantalla (sin franja blanca al final) */
 @media (min-width:641px){.carrusel-pista{padding-right:0}}
+/* Ronda 40: tarjeta de reserva con rangos por temporada (regular / alta) */
+.tarjeta-reserva__precio--temporadas{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem;align-items:start}
+.tarjeta-reserva__precio--temporadas p{margin:0;display:flex;flex-direction:column;gap:.3rem}
+.tarjeta-reserva__precio--temporadas span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--texto)}
+.tarjeta-reserva__precio--temporadas b{font-size:clamp(1.7rem,2.3vw,2.1rem)!important;white-space:nowrap}
+.tarjeta-reserva__precio--temporadas small{font-size:.85rem;color:var(--texto)}
+.tarjeta-reserva__precio--temporadas .tarjeta-reserva__nota{grid-column:1 / -1;font-size:.85rem;color:var(--texto)}
