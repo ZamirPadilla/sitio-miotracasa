@@ -2947,3 +2947,29 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .cotiza__total dd{font-family:var(--serif);font-size:1.45rem;line-height:1}
 .resumen .cotiza__nota{margin-top:.85rem;font-size:.8rem}
 .resumen .nota.aviso-minimo{color:#9B4A2F}
+
+/* =========================================================
+   Ronda 37: crecimiento de las fotos de «A house to come back to» y «Seven ways to stay» sin torpeza.
+   La foto ya ocupa su tamaño final (a sangre) y se descubre con un recorte animado: no cambia de ancho,
+   no se reencuadra ni recalcula el diseño en cada cuadro. Flechas, nombre y barra acompañan al borde.
+   ========================================================= */
+@property --x{syntax:'<number>';inherits:true;initial-value:0}
+@media (min-width:1001px){
+  .sangra{transition:--x 1.5s cubic-bezier(.22,.61,.24,1)!important}
+  .sangra--izq{margin-left:calc(var(--sangrado) * -1)!important;clip-path:inset(0 0 0 calc(var(--sangrado) * (1 - var(--x))))}
+  .sangra--der{margin-right:calc(var(--sangrado) * -1)!important;clip-path:inset(0 calc(var(--sangrado) * (1 - var(--x))) 0 0)}
+  .sangra--izq .explora__ant,.sangra--izq .explora__rotulo{translate:calc(var(--sangrado) * (1 - var(--x))) 0}
+  .sangra--izq .explora__barra{margin-left:calc(var(--sangrado) * (1 - var(--x)))}
+  .sangra--der .acerca__play{translate:calc(var(--sangrado) * (var(--x) - 1)) 0}
+}
+@media (prefers-reduced-motion:reduce){.sangra{transition:none!important}}
+/* Si la foto además tiene la entrada «revela» (recorte desde abajo), ambos recortes se combinan en uno solo */
+@property --rv{syntax:'<number>';inherits:false;initial-value:0}
+@media (min-width:1001px){
+  .sangra.revela.revela-on,html:not(.entradas-activas) .sangra.revela{--rv:1}
+  .sangra.revela{transition:--x 1.5s cubic-bezier(.22,.61,.24,1),--rv 1.8s cubic-bezier(.65,0,.2,1) calc(var(--i,0) * 140ms)!important}
+  .sangra--der.revela{clip-path:inset(calc(100% * (1 - var(--rv))) calc(var(--sangrado) * (1 - var(--x))) 0 0)!important}
+  .sangra--izq.revela{clip-path:inset(calc(100% * (1 - var(--rv))) 0 0 calc(var(--sangrado) * (1 - var(--x))))!important}
+  html.textos-quietos .sangra.revela{--rv:1}
+}
+@media (prefers-reduced-motion:reduce){.sangra.revela{transition:none!important}}

@@ -1422,7 +1422,6 @@
         var abierta = it.el.classList.contains('sangra--on');
         if (!abierta && (menosMovimiento || top < vh * 0.62)) {
           it.el.classList.add('sangra--on');
-          if (!it.listo) { it.listo = true; setTimeout(function () { if (window.__mocAjustarSizes) { window.__mocAjustarSizes(); } }, 1500); }
         } else if (abierta && !menosMovimiento && top > vh * 1.02) {
           it.el.classList.remove('sangra--on');
         }
@@ -1444,6 +1443,8 @@
         e.style.setProperty('--sangrado', Math.max(0, hueco).toFixed(1) + 'px');
         e.classList.add('sangra', 'sangra--' + it.lado);
       });
+      // la foto ya tiene su tamaño final: se pide la resolución correcta desde el inicio (sin salto a mitad del crecimiento)
+      if (window.__mocAjustarSizes) { window.__mocAjustarSizes(); }
       pintar(ultimoY);
     };
 
