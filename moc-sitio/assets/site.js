@@ -958,13 +958,24 @@
   }
 
 
-  /* ---------- Reservar: estimado en vivo (noches × tarifa base, anticipo, pago con tarjeta, estancia mínima) ---------- */
+  /* ---------- Reservar: estimado en vivo con las tarifas de lista ----------
+     Cada noche se cobra según su día (domingo a miércoles o jueves a sábado) y su temporada.
+     Tarifas en USD por noche: [regular D-M, regular J-S, alta D-M, alta J-S].
+     Temporada alta: noviembre a marzo. Temporada regular (baja): abril a octubre. */
+  var TARIFAS = {
+    luna: [280, 310, 390, 430], arena: [280, 310, 390, 430],
+    sol: [430, 470, 580, 630], agua: [430, 470, 580, 630], palapa: [430, 470, 580, 630],
+    flores: [500, 540, 680, 740], sayulita: [500, 540, 680, 740],
+    'casa-completa': [2100, 2400, 2600, 2860]
+  };
+  var MESES_ALTA = [11, 12, 1, 2, 3];
   function iniciarCotizador() {
     var form = document.getElementById('form-reserva'), caja = document.getElementById('cotiza');
     if (!form || !caja) { return; }
     var $ = function (id) { return document.getElementById(id); };
     var aviso = $('r-aviso'), avisoBase = aviso ? aviso.textContent : '';
     var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US') + ' USD'; };
+    var esAlta = function (fecha) { return MESES_ALTA.indexOf(fecha.getMonth() + 1) !== -1; };
     var filas = caja.querySelectorAll('dl > div');
     var calcular = function () {
       var op = form.suite.options[form.suite.selectedIndex];
@@ -975,7 +986,8 @@
       var adultos = parseInt(form.adultos && form.adultos.value, 10) || 0;
       form.dataset.estimado = '';
       if (aviso) { aviso.textContent = avisoBase; aviso.classList.remove('aviso-minimo'); }
-      if (!op || !op.value || noches <= 0) { caja.hidden = true; return; }
+      var t = op && TARIFAS[op.value];
+      if (!t || noches <= 0) { caja.hidden = true; return; }
       if (noches < 3) {
         caja.hidden = true;
         if (aviso) {
@@ -985,38 +997,51 @@
         }
         return;
       }
-      caja.hidden = false;
-      if (op.value === 'casa-completa') {
-        var extra = Math.max(0, adultos - 14);
-        filas.forEach(function (f, i) { f.hidden = i > 0; });
-        $('c-base-l').textContent = texto('Casa completa · ', 'Whole house · ') + noches + texto(' noches', ' nights');
-        $('c-base').textContent = texto('Tarifa bajo cotización', 'Rate on request');
-        var cargoExtra = extra * 150 * noches;
-        $('c-nota').textContent = extra
-          ? texto('Incluye 14 personas. ' + extra + (extra === 1 ? ' persona adicional' : ' personas adicionales') + ' × 150 USD × ' + noches + ' noches = ' + usd(cargoExtra) + ', además de la tarifa de la casa. Te enviamos la tarifa para tus fechas.',
-                  'Includes 14 guests. ' + extra + (extra === 1 ? ' additional guest' : ' additional guests') + ' × USD 150 × ' + noches + ' nights = ' + usd(cargoExtra) + ', on top of the house rate. We send you the rate for your dates.')
-          : texto('Incluye hasta 14 personas. Te enviamos la tarifa para tus fechas.', 'Includes up to 14 guests. We send you the rate for your dates.');
-        form.dataset.estimado = texto('Casa completa, tarifa bajo cotización', 'Whole house, rate on request') + (extra ? texto('; personas adicionales ', '; additional guests ') + usd(cargoExtra) : '');
-        return;
+      // noche por noche
+      var precios = [], altas = 0, semana = 0, fin = 0;
+      var d = new Date(form.llegada.value + 'T12:00:00');
+      for (var k = 0; k < noches; k++) {
+        var alta = esAlta(d), finde = d.getDay() >= 4;   // jueves, viernes y sábado
+        precios.push(t[(alta ? 2 : 0) + (finde ? 1 : 0)]);
+        if (alta) { altas++; }
+        if (finde) { fin++; } else { semana++; }
+        d.setDate(d.getDate() + 1);
       }
-      filas.forEach(function (f) { f.hidden = false; });
-      var tarifa = parseInt(op.dataset.tarifa, 10) || 0;
-      var total = tarifa * noches;
+      var casa = op.value === 'casa-completa';
+      var extra = casa ? Math.max(0, adultos - 14) : 0;
+      var cargoExtra = extra * 150 * noches;
+      var total = precios.reduce(function (a, b) { return a + b; }, 0) + cargoExtra;
       var nochesAnticipo = noches <= 4 ? 1 : (noches <= 8 ? 2 : 3);
-      $('c-base-l').textContent = noches + texto(' noches × ', ' nights × ') + usd(tarifa).replace(' USD', '');
+      var anticipo = precios.slice(0, nochesAnticipo).reduce(function (a, b) { return a + b; }, 0);
+      caja.hidden = false;
+      filas.forEach(function (f) { f.hidden = false; });
+      var desglose = [];
+      if (semana) { desglose.push(semana + texto(' dom–mié', ' Sun–Wed')); }
+      if (fin) { desglose.push(fin + texto(' jue–sáb', ' Thu–Sat')); }
+      $('c-base-l').textContent = noches + texto(' noches', ' nights') + ' (' + desglose.join(' · ') + ')' + (casa && extra ? texto(' + personas adicionales', ' + additional guests') : '');
       $('c-base').textContent = usd(total);
       $('c-total').textContent = usd(total);
-      $('c-anticipo').textContent = usd(tarifa * nochesAnticipo) + ' (' + nochesAnticipo + texto(nochesAnticipo === 1 ? ' noche)' : ' noches)', nochesAnticipo === 1 ? ' night)' : ' nights)');
+      $('c-anticipo').textContent = usd(anticipo) + ' (' + nochesAnticipo + texto(nochesAnticipo === 1 ? ' noche)' : ' noches)', nochesAnticipo === 1 ? ' night)' : ' nights)');
       $('c-tarjeta').textContent = usd(total * 1.25);
-      $('c-nota').textContent = texto('Estimado con la tarifa base. La casa confirma el precio final para tus fechas.',
-                                      'Estimate at the base rate. The house confirms the final price for your dates.');
-      form.dataset.estimado = usd(total) + ' (' + noches + ' × ' + usd(tarifa) + ')' + texto(', anticipo ', ', deposit ') + usd(tarifa * nochesAnticipo);
+      var notaTarifa = altas
+        ? (altas === noches ? texto('Tarifa de temporada alta (noviembre a marzo). ', 'High-season rate (November to March). ')
+                            : texto('Incluye ' + altas + ' noche(s) en temporada alta (noviembre a marzo). ', 'Includes ' + altas + ' high-season night(s) (November to March). '))
+        : texto('Tarifa de temporada regular (abril a octubre). ', 'Regular-season rate (April to October). ');
+      var notaExtra = casa
+        ? (extra ? texto('Incluye 14 personas y ' + extra + ' adicional(es) a 150 USD por noche. ', 'Includes 14 guests and ' + extra + ' additional at USD 150 per night. ')
+                 : texto('Incluye hasta 14 personas. ', 'Includes up to 14 guests. '))
+        : '';
+      $('c-nota').textContent = notaExtra + notaTarifa + texto('Precio de lista por noche; la casa confirma el precio final para tus fechas.',
+                                                                'List price per night; the house confirms the final price for your dates.');
+      form.dataset.estimado = usd(total) + ' (' + noches + texto(' noches', ' nights') + (altas ? texto(', ' + altas + ' en temporada alta', ', ' + altas + ' high season') : '') + ')' +
+                              texto(', anticipo ', ', deposit ') + usd(anticipo);
     };
     ['llegada', 'salida', 'suite', 'adultos'].forEach(function (n) {
       if (form.elements[n]) { form.elements[n].addEventListener('change', calcular); form.elements[n].addEventListener('input', calcular); }
     });
     calcular();
   }
+
 
   /* ---------- 9. El mapa no captura el scroll hasta que se activa ---------- */
   function iniciarMapa() {
