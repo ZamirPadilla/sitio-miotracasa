@@ -2984,3 +2984,5 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 .tarjeta-reserva__precio--temporadas b{font-size:clamp(1.7rem,2.3vw,2.1rem)!important;white-space:nowrap}
 .tarjeta-reserva__precio--temporadas small{font-size:.85rem;color:var(--texto)}
 .tarjeta-reserva__precio--temporadas .tarjeta-reserva__nota{grid-column:1 / -1;font-size:.85rem;color:var(--texto)}
+/* Marcador de dato pendiente (domicilio legal en el aviso de privacidad) */
+.pendiente-tag{display:inline-block;padding:.05em .5em;border:1px dashed #b5651d;color:#8a4a12;background:#fbf1e6;font-size:.9em;border-radius:2px}
