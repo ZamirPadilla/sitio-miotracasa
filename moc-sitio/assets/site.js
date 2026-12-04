@@ -377,8 +377,13 @@
       sig.setAttribute('aria-disabled', String(pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2));
     };
 
-    ant.addEventListener('click', function () { if (ant.getAttribute('aria-disabled') !== 'true') { ir(indice() - 1); } });
-    sig.addEventListener('click', function () { if (sig.getAttribute('aria-disabled') !== 'true') { ir(indice() + 1); } });
+    // anterior / siguiente según la posición real de la pista: al final, «anterior» lleva a la pieza
+    // que queda justo antes de lo que se ve (antes no se movía porque la penúltima no podía alinearse)
+    var desde = function (j) { return items[j].offsetLeft - items[0].offsetLeft; };
+    var previa = function () { var x = pista.scrollLeft; for (var j = n - 1; j >= 0; j--) { if (desde(j) < x - 4) { return j; } } return 0; };
+    var proxima = function () { var x = pista.scrollLeft; for (var j = 0; j < n; j++) { if (desde(j) > x + 4) { return j; } } return n - 1; };
+    ant.addEventListener('click', function () { if (ant.getAttribute('aria-disabled') !== 'true') { ir(previa()); } });
+    sig.addEventListener('click', function () { if (sig.getAttribute('aria-disabled') !== 'true') { ir(proxima()); } });
 
     var espera = null;
     pista.addEventListener('scroll', function () {
@@ -388,8 +393,8 @@
     window.addEventListener('resize', pintar);
 
     pista.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(indice() - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); ir(indice() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(previa()); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); ir(proxima()); }
       else if (e.key === 'Home') { e.preventDefault(); ir(0); }
       else if (e.key === 'End') { e.preventDefault(); ir(n - 1); }
     });
