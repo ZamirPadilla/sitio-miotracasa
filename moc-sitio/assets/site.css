@@ -2975,3 +2975,5 @@ html.js body:has(main > .portada:first-child) .portada--interior.portada--comple
 @media (prefers-reduced-motion:reduce){.sangra.revela{transition:none!important}}
 /* Ronda 38: «Todo pasa caminando», más aire entre la foto y el título */
 .seccion-sayulita .tarjeta-exp h3{margin-top:clamp(1.4rem,2vw,1.9rem)}
+/* Ronda 39: en desktop la última foto del carrusel termina al ras de la pantalla (sin franja blanca al final) */
+@media (min-width:641px){.carrusel-pista{padding-right:0}}
