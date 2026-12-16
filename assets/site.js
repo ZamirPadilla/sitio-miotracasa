@@ -855,6 +855,103 @@ if (form.elements[n]) { form.elements[n].addEventListener('change', calcular); f
 });
 calcular();
 }
+function iniciarHabitaciones() {
+var form = document.getElementById('form-reserva'), lista = document.getElementById('habs');
+if (!form || !lista) { return; }
+var suite = form.suite, cards = lista.querySelectorAll('.hab'), estado = document.getElementById('buscador-estado');
+var estadoBase = estado ? estado.textContent : '';
+var ver = document.getElementById('habs-ver'), foto = document.getElementById('r-foto');
+cards.forEach(function (c) { var m = c.querySelector('[data-monto]'); m.dataset.base = m.innerHTML; });
+var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+var noches = function () {
+if (!form.llegada.value || !form.salida.value) { return 0; }
+return Math.round((new Date(form.salida.value) - new Date(form.llegada.value)) / 86400000);
+};
+var precio = function (clave, n, adultos) {
+var t = TARIFAS[clave], d = new Date(form.llegada.value + 'T12:00:00'), total = 0;
+for (var k = 0; k < n; k++) {
+var alta = MESES_ALTA.indexOf(d.getMonth() + 1) !== -1, finde = d.getDay() >= 4;
+total += t[(alta ? 2 : 0) + (finde ? 1 : 0)];
+d.setDate(d.getDate() + 1);
+}
+if (clave === 'casa-completa') { total += Math.max(0, adultos - 14) * 150 * n; }
+return total;
+};
+var corta = function (v) {
+return new Date(v + 'T12:00:00').toLocaleDateString(texto('es-MX', 'en-GB'), { weekday: 'short', day: 'numeric', month: 'short' });
+};
+var actualizar = function () {
+var n = noches(), adultos = parseInt(form.adultos.value, 10) || 1, valida = n >= 3;
+cards.forEach(function (c) {
+var clave = c.dataset.suite, cabe = adultos <= parseInt(c.dataset.huespedes, 10);
+var monto = c.querySelector('[data-monto]'), tot = c.querySelector('[data-total]'), btn = c.querySelector('.hab__elegir');
+c.classList.toggle('hab--no-cabe', !cabe);
+btn.disabled = !cabe;
+if (valida && TARIFAS[clave]) {
+var total = precio(clave, n, adultos);
+monto.innerHTML = '<b>' + usd(total / n) + '</b> <span>' + texto('USD por noche, promedio', 'USD avg. per night') + '</span>';
+tot.textContent = texto('Total ', 'Total ') + usd(total) + ' USD · ' + n + texto(' noches', ' nights');
+} else {
+monto.innerHTML = monto.dataset.base;
+tot.textContent = n > 0 && n < 3 ? texto('Mínimo tres noches', 'Three-night minimum') : '';
+}
+});
+if (estado) {
+estado.textContent = n > 0
+? corta(form.llegada.value) + ' – ' + corta(form.salida.value) + ' · ' + n + texto(n === 1 ? ' noche' : ' noches', n === 1 ? ' night' : ' nights') +
+' · ' + adultos + texto(adultos === 1 ? ' adulto' : ' adultos', adultos === 1 ? ' adult' : ' adults')
+: estadoBase;
+}
+sincronizar();
+};
+var sincronizar = function () {
+var v = suite.value, elegida = form.classList.contains('con-eleccion');
+cards.forEach(function (c) {
+var on = elegida && c.dataset.suite === v, btn = c.querySelector('.hab__elegir');
+c.classList.toggle('hab--elegida', on);
+btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+btn.firstChild.textContent = on ? btn.dataset.txtOn : btn.dataset.txt;
+});
+if (foto) {
+var c = v && lista.querySelector('.hab[data-suite="' + v + '"] picture');
+foto.innerHTML = c ? c.outerHTML : '';
+foto.hidden = !c;
+}
+};
+var pasos = form.querySelectorAll('.pasos__paso');
+var elegir = function (clave, desplazar) {
+suite.value = clave;
+suite.dispatchEvent(new Event('change', { bubbles: true }));
+form.classList.add('con-eleccion', 'con-paso2');
+form.classList.remove('viendo-todas');
+pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '2'); p.classList.toggle('pasos__paso--hecho', p.dataset.paso === '1'); });
+actualizar();
+if (desplazar) {
+var destino = clave ? lista.querySelector('.hab--elegida') : document.getElementById('datos');
+var y = (destino || form).getBoundingClientRect().top + window.scrollY - 110;
+window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+};
+lista.parentNode.addEventListener('click', function (e) {
+var b = e.target.closest('[data-elegir]');
+if (b && !b.disabled) { elegir(b.dataset.elegir, true); }
+});
+var verTodas = function () {
+form.classList.add('viendo-todas');
+pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '1'); p.classList.remove('pasos__paso--hecho'); });
+};
+if (ver) { ver.addEventListener('click', verTodas); }
+var cambiar = document.getElementById('r-cambiar');
+if (cambiar) { cambiar.addEventListener('click', function () { verTodas(); }); }
+['llegada', 'salida', 'adultos'].forEach(function (n) {
+form.elements[n].addEventListener('change', actualizar);
+form.elements[n].addEventListener('input', actualizar);
+});
+form.classList.add('con-js');
+pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '1'); });
+var q = new URLSearchParams(location.search).get('suite');
+if (q && lista.querySelector('.hab[data-suite="' + q + '"]')) { elegir(q, false); } else { actualizar(); }
+}
 function iniciarMapa() {
 var caja = document.getElementById('mapa-caja');
 if (!caja) { return; }
@@ -1281,7 +1378,7 @@ else if (!video.paused) { video.pause(); aMano = false; }
 pintar();
 }
 [iniciarSizes, iniciarWhatsapp, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
-iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarCotizador, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
+iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarCotizador, iniciarHabitaciones, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
 try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
 });
 })();

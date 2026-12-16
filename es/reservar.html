@@ -35,8 +35,8 @@
 <link rel="preload" href="../assets/fuentes/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fuentes/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/site.min.css?v=20261215b">
-<script src="../assets/site.js?v=20261215b" defer></script>
+<link rel="stylesheet" href="../assets/site.min.css?v=20261215d">
+<script src="../assets/site.js?v=20261215d" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://miotracasa.mx/#website", "url": "https://miotracasa.mx/", "name": "Mi Otra Casa", "inLanguage": ["en", "es"], "publisher": {"@id": "https://miotracasa.mx/#hotel"}}, {"@type": "Hotel", "@id": "https://miotracasa.mx/#hotel", "name": "Mi Otra Casa", "alternateName": "MOC", "url": "https://miotracasa.mx/es/", "description": "Hotel boutique de siete suites en el corazón de Sayulita, a media cuadra de la plaza y a tres del mar. Solo adultos. Desde 280 USD la noche.", "image": ["https://miotracasa.mx/assets/compartir/sayulita-hotel-mi-otra-casa-hotel-boutique-es.jpg?v=9", "https://miotracasa.mx/assets/fotos/sayulita-hotel-mi-otra-casa-house-facade-palms-1554.jpg"], "logo": "https://miotracasa.mx/assets/icono-512.png", "address": {"@type": "PostalAddress", "addressLocality": "Sayulita", "addressRegion": "Nayarit", "postalCode": "63734", "addressCountry": "MX"}, "geo": {"@type": "GeoCoordinates", "latitude": 20.8683, "longitude": -105.44066}, "hasMap": "https://maps.app.goo.gl/N2bJmV6bW2uTttNv9", "email": "sayulita@miotracasa.mx", "telephone": "+52 56 2643 3781", "priceRange": "$$$", "currenciesAccepted": "USD", "paymentAccepted": "American Express, Visa, Mastercard, Diners Club, transferencia", "checkinTime": "16:00", "checkoutTime": "11:00", "petsAllowed": false, "smokingAllowed": false, "audience": {"@type": "PeopleAudience", "audienceType": "Adults only"}, "numberOfRooms": 7, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "WiFi sin costo", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Alberca", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bar junto a la alberca", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Servicios de spa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Estacionamiento sin costo", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jardín", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Terraza", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Guarda equipaje", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Refrigerador compartido", "value": true}], "containsPlace": [{"@id": "https://miotracasa.mx/suites/sayulita.html#room"}, {"@id": "https://miotracasa.mx/suites/flores.html#room"}, {"@id": "https://miotracasa.mx/suites/agua.html#room"}, {"@id": "https://miotracasa.mx/suites/palapa.html#room"}, {"@id": "https://miotracasa.mx/suites/sol.html#room"}, {"@id": "https://miotracasa.mx/suites/luna.html#room"}, {"@id": "https://miotracasa.mx/suites/arena.html#room"}], "sameAs": ["https://www.instagram.com/miotracasa/", "https://www.facebook.com/MOCSayulita", "https://www.booking.com/hotel/mx/mi-otra-casa.html", "https://www.expedia.mx/Puerto-Vallarta-Hoteles-Mi-Otra-Casa-Adults-Only.h23052977.Informacion-Hotel", "https://www.hotels.com/ho738695264/mi-otra-casa-adults-only-sayulita-mexico/", "https://www.trip.com/hotels/sayulita-hotel-detail-21860524/mi-otra-casa/", "https://www.tripadvisor.com/Hotel_Review-g445056-d17532206-Reviews-Mi_Otra_Casa-Sayulita_Pacific_Coast.html"]}, {"@type": "WebPage", "@id": "https://miotracasa.mx/es/reservar.html#webpage", "url": "https://miotracasa.mx/es/reservar.html", "name": "Reservar | Mi Otra Casa, Sayulita", "description": "Consulta disponibilidad y reserva directo en Mi Otra Casa, Sayulita: siete suites solo para adultos o la casa completa, sin comisión de plataformas.", "inLanguage": "es", "isPartOf": {"@id": "https://miotracasa.mx/#website"}, "about": {"@id": "https://miotracasa.mx/#hotel"}}]}</script>
 </head>
 <body>
@@ -112,21 +112,30 @@
     <li><svg class="promesa__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18M7 14.5h4"/><path d="M4 4l16 16"/></svg><b>Sin tarjeta</b><span>Pedir disponibilidad no tiene costo ni compromiso</span></li>
   </ul>
 
-  <div class="rev form-envoltura">
-    <form class="formulario" id="form-reserva" method="post" action="mailto:sayulita@miotracasa.mx">
-      <p class="ayuda obligatorio-nota"><span class="obligatorio" aria-hidden="true">*</span> Campo obligatorio</p>
-      <div class="fila">
+  <form class="reserva" id="form-reserva" method="post" action="mailto:sayulita@miotracasa.mx">
+    <ol class="pasos" aria-label="Pasos de la reserva">
+      <li class="pasos__paso" data-paso="1"><span aria-hidden="true">1</span>Elige tu suite</li>
+      <li class="pasos__paso" data-paso="2"><span aria-hidden="true">2</span>Tus datos</li>
+    </ol>
+
+    <section class="paso paso--1" id="elige" aria-labelledby="t-elige">
+      <div class="buscador" role="group" aria-label="Tus fechas">
         <p class="campo"><label for="llegada">Llegada<span class="obligatorio" aria-hidden="true">*</span></label>
           <input type="date" id="llegada" name="llegada" required></p>
         <p class="campo"><label for="salida">Salida<span class="obligatorio" aria-hidden="true">*</span></label>
           <input type="date" id="salida" name="salida" required></p>
-      </div>
-      <div class="fila">
         <p class="campo"><label for="adultos">Adultos</label>
           <select id="adultos" name="adultos">
             <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option>
           </select></p>
-        <p class="campo"><label for="suite">Suite</label>
+        <p class="buscador__estado" id="buscador-estado" aria-live="polite">Elige tus fechas para ver el precio de tu estancia.</p>
+      </div>
+      <p class="ayuda filtro-aviso" id="suite-aviso" aria-live="polite" hidden></p>
+      <div class="paso__cabeza">
+        <h2 class="display" id="t-elige">Elige tu suite</h2>
+        <p class="nota">Mínimo tres noches. Tarifas de lista en USD por noche; la casa confirma el precio final para tus fechas.</p>
+      </div>
+      <p class="campo reserva__select"><label for="suite">Suite</label>
           <select id="suite" name="suite" aria-describedby="suite-aviso"
                   data-aviso-flores="Para 3 o 4 adultos, la Master Suite Flores. O la casa completa, con las siete suites solo para tu grupo." data-aviso-casa="Para 5 o más adultos, la casa completa: las siete suites, la alberca, la palapa de la azotea y la cocina solo para tu grupo: 14 personas, hasta 18 (150 USD por persona adicional por noche). La tarifa se cotiza aparte." data-aviso-cambio="Cambiamos la suite: {suite} recibe hasta {n} adultos.">
             <option value="">Sin preferencia</option>
@@ -139,8 +148,136 @@
             <option value="arena" data-huespedes="2" data-tarifa="280">Jr. Suite Arena · hasta 2 adultos · desde $280 USD</option>
             <option value="casa-completa" data-huespedes="18">La casa completa · 7 suites, 14 personas (hasta 18)</option>
           </select></p>
+      <div class="habs" id="habs">
+        <article class="hab" data-suite="sayulita" data-huespedes="2">
+          <a class="hab__foto" href="suites/sayulita.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-sayulita-terrace-view-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Terraza de la Master Suite Sayulita con vista al pueblo y al mar" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Master Suite Sayulita</h3>
+            <p class="hab__datos"><span>Cama king</span><span>2 adultos</span><span>90 m²</span></p>
+            <p class="hab__rasgo">Segundo piso, da al pueblo · Cocina equipada</p>
+            <a class="subrayado hab__liga" href="suites/sayulita.html">Ver la suite<span class="oculto-visual">: Master Suite Sayulita</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$500</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="sayulita" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Master Suite Sayulita</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="flores" data-huespedes="4">
+          <a class="hab__foto" href="suites/flores.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-master-suite-flores-terrace-loungers-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Terraza de la Master Suite Flores con camastros" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Master Suite Flores</h3>
+            <p class="hab__datos"><span>Dos camas queen</span><span>4 adultos</span><span>70 m²</span></p>
+            <p class="hab__rasgo">Al mar y a la alberca · Terraza privada</p>
+            <a class="subrayado hab__liga" href="suites/flores.html">Ver la suite<span class="oculto-visual">: Master Suite Flores</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$500</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 4 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="flores" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Master Suite Flores</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="agua" data-huespedes="2">
+          <a class="hab__foto" href="suites/agua.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-1025.webp 1025w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-agua-jacuzzi-view-1025.jpg 1025w" sizes="(max-width: 760px) 100vw, 360px" width="1025" height="1535" alt="Jacuzzi en la terraza de la Suite Agua" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Suite Agua</h3>
+            <p class="hab__datos"><span>Cama king</span><span>2 adultos</span><span>60 m²</span></p>
+            <p class="hab__rasgo">Vista parcial al mar · Jacuzzi privado</p>
+            <a class="subrayado hab__liga" href="suites/agua.html">Ver la suite<span class="oculto-visual">: Suite Agua</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$430</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="agua" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Suite Agua</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="palapa" data-huespedes="2">
+          <a class="hab__foto" href="suites/palapa.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-palapa-terrace-living-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Sala de la terraza bajo la palapa en la Suite Palapa" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Suite Palapa</h3>
+            <p class="hab__datos"><span>Cama king</span><span>2 adultos</span><span>60 m²</span></p>
+            <p class="hab__rasgo">Vista al mar, abierta al aire · Techo de palma</p>
+            <a class="subrayado hab__liga" href="suites/palapa.html">Ver la suite<span class="oculto-visual">: Suite Palapa</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$430</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="palapa" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Suite Palapa</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="sol" data-huespedes="2">
+          <a class="hab__foto" href="suites/sol.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-suite-sol-garden-patio-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Patio con jardín junto a la Suite Sol" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Suite Sol</h3>
+            <p class="hab__datos"><span>Cama king</span><span>2 adultos</span><span>80 m²</span></p>
+            <p class="hab__rasgo">Interior, al jardín · Planta baja</p>
+            <a class="subrayado hab__liga" href="suites/sol.html">Ver la suite<span class="oculto-visual">: Suite Sol</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$430</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="sol" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Suite Sol</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="luna" data-huespedes="2">
+          <a class="hab__foto" href="suites/luna.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-luna-bed-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Recámara de la Jr. Suite Luna" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Jr. Suite Luna</h3>
+            <p class="hab__datos"><span>Cama queen</span><span>2 adultos</span><span>30 m²</span></p>
+            <p class="hab__rasgo">Interior, al jardín · Sin escaleras</p>
+            <a class="subrayado hab__liga" href="suites/luna.html">Ver la suite<span class="oculto-visual">: Jr. Suite Luna</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$280</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="luna" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Jr. Suite Luna</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="arena" data-huespedes="2">
+          <a class="hab__foto" href="suites/arena.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-jr-suite-arena-single-beds-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="Dos camas individuales en la Jr. Suite Arena" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">Jr. Suite Arena</h3>
+            <p class="hab__datos"><span>Dos camas individuales</span><span>2 adultos</span><span>30 m²</span></p>
+            <p class="hab__rasgo">Interior, al jardín · Escritorio</p>
+            <a class="subrayado hab__liga" href="suites/arena.html">Ver la suite<span class="oculto-visual">: Jr. Suite Arena</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$280</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">Hasta 2 adultos</p>
+            <button class="boton hab__elegir" type="button" data-elegir="arena" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: Jr. Suite Arena</span></button>
+          </div>
+        </article>
+        <article class="hab" data-suite="casa-completa" data-huespedes="18">
+          <a class="hab__foto" href="casa-completa.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-600.webp 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-800.webp 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-1200.webp 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 360px"><img src="../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-800.jpg" srcset="../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-600.jpg 600w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-800.jpg 800w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-1200.jpg 1200w, ../assets/fotos/sayulita-hotel-mi-otra-casa-house-aerial-pool-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 360px" width="1600" height="893" alt="La casa y la alberca desde arriba" loading="lazy" decoding="async"></picture></a>
+          <div class="hab__info">
+            <h3 class="hab__nombre">La casa completa</h3>
+            <p class="hab__datos"><span>7 suites</span><span>14 personas, hasta 18</span></p>
+            <p class="hab__rasgo">Alberca, palapa en la azotea y cocina, solo para tu grupo</p>
+            <a class="subrayado hab__liga" href="casa-completa.html">Conoce la casa completa<span class="oculto-visual">: La casa completa</span></a>
+          </div>
+          <div class="hab__precio">
+            <p class="hab__monto" data-monto><span class="hab__desde">Desde</span> <b>$2,100</b> <span>USD por noche</span></p>
+            <p class="hab__total" data-total></p>
+            <p class="hab__cupo">14 personas, hasta 18</p>
+            <button class="boton hab__elegir" type="button" data-elegir="casa-completa" aria-pressed="false" data-txt="Elegir" data-txt-on="Elegida">Elegir<span class="oculto-visual">: La casa completa</span></button>
+          </div>
+        </article>
       </div>
-      <p class="ayuda filtro-aviso" id="suite-aviso" aria-live="polite" hidden></p>
+      <p class="habs__pie"><button class="subrayado habs__sin" type="button" data-elegir="">¿Aún no sabes? Continúa sin elegir suite</button><button class="boton boton--claro habs__ver" type="button" id="habs-ver">Ver todas las opciones</button></p>
+    </section>
+
+    <section class="paso paso--2" id="datos" aria-labelledby="t-datos">
+      <div class="form-envoltura">
+        <div class="formulario">
+          <h2 class="display" id="t-datos">Tus datos</h2>
+          <p class="ayuda obligatorio-nota"><span class="obligatorio" aria-hidden="true">*</span> Campo obligatorio</p>
       <div class="fila">
         <p class="campo"><label for="nombre">Nombre completo<span class="obligatorio" aria-hidden="true">*</span></label>
           <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder=" "></p>
@@ -161,15 +298,16 @@
         <label for="acepto">He leído el <a href="privacidad.html" class="subrayado">aviso de privacidad</a> y las <a href="politicas.html" class="subrayado">políticas</a>.<span class="obligatorio" aria-hidden="true">*</span></label></p>
       <button class="boton" type="submit">Solicitar disponibilidad</button>
       <p class="ayuda">Esto es una solicitud, no un cargo: no se pide tarjeta en este paso. Te respondemos en menos de 24 horas.</p>
-    </form>
+        </div>
 
     <aside class="resumen">
+      <div class="resumen__suite"><div class="resumen__foto" id="r-foto" aria-hidden="true"></div><div><p class="rotulo">Tu suite</p><p class="resumen__nombre" id="r-suite"></p><a class="subrayado" href="#elige" id="r-cambiar">Cambiar</a></div></div>
       <h2>Tu estancia</h2>
       <dl>
         <div><dt>Llegada</dt><dd id="r-llegada"></dd></div>
         <div><dt>Salida</dt><dd id="r-salida"></dd></div>
         <div><dt>Noches</dt><dd id="r-noches"></dd></div>
-        <div><dt>Suite</dt><dd id="r-suite"></dd></div>
+        
       </dl>
       <div class="cotiza" id="cotiza" aria-live="polite" hidden>
         <p class="cotiza__titulo">Estimado de tu estancia</p>
@@ -186,13 +324,9 @@
       <p class="nota nota--plazo">Respondemos en menos de 24 horas.</p>
       <p class="nota">¿Prefieres escribirnos? <a href="mailto:sayulita@miotracasa.mx" class="subrayado">sayulita@miotracasa.mx</a> o <a href="https://wa.me/525626433781" class="subrayado" target="_blank" rel="noopener">WhatsApp +52 56 2643 3781</a></p>
     </aside>
-  </div>
-
-  <section class="cierre">
-    <h2 class="display">La casa completa</h2>
-    <p>Para 14 personas, hasta 18, con jardín, alberca y cocina. Desde $2,100 USD por noche; el estimado te muestra el total para tus fechas.</p>
-    <a class="boton" href="contacto.html">Escribir a la casa</a>
-  </section>
+      </div>
+    </section>
+  </form>
 
 </main>
 
