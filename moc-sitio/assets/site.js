@@ -63,8 +63,10 @@ raiz.classList.toggle('barra-oculta', si);
 var revisar = function () {
 pendiente = false;
 var y = window.scrollY;
-barra.classList.toggle('barra--solida', y > 8);
 var alto = barra.offsetHeight;
+var hero = document.querySelector('main > .portada:first-child, main > .say-intro:first-child, main > .suite-hero-movil:first-child');
+var limite = hero && hero.offsetHeight ? hero.getBoundingClientRect().bottom + y - alto : 8;
+barra.classList.toggle('barra--solida', y > limite);
 if (y <= alto) { ocultar(false); }
 else if (y > ultimo + MARGEN) { ocultar(true); }
 else if (y < ultimo - MARGEN) { ocultar(false); }
