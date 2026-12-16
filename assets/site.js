@@ -1061,7 +1061,18 @@ form.elements[n].addEventListener('input', actualizar);
 form.classList.add('con-js');
 pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '1'); });
 var q = new URLSearchParams(location.search).get('suite');
-if (q && lista.querySelector('.hab[data-suite="' + q + '"]')) { elegir(q, false); } else { actualizar(); }
+if (q && lista.querySelector('.hab[data-suite="' + q + '"]')) {
+elegir(q, false);
+if (!location.hash && window.scrollY < 50) {
+var irA = function () {
+var c = lista.querySelector('.hab--elegida') || document.getElementById('datos');
+var barra = document.querySelector('.barra');
+var alto = barra ? barra.getBoundingClientRect().height : 70;
+window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - alto - 16, behavior: 'instant' });
+};
+if (document.readyState === 'complete') { irA(); } else { window.addEventListener('load', irA, { once: true }); }
+}
+} else { actualizar(); }
 }
 function iniciarMapa() {
 var caja = document.getElementById('mapa-caja');
