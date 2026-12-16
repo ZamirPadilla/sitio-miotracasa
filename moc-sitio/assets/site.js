@@ -1027,12 +1027,7 @@ foto.hidden = !c;
 var pasos = form.querySelectorAll('.pasos__paso');
 var buscador = form.querySelector('.buscador'), avisoS = document.getElementById('suite-aviso');
 var paso1 = buscador && buscador.parentNode, ref = avisoS ? avisoS.nextSibling : buscador && buscador.nextSibling, datos = document.getElementById('datos');
-var ubicar = function (enPaso2) {
-if (!buscador || !datos) { return; }
-if (enPaso2) { datos.insertBefore(buscador, datos.firstChild); if (avisoS) { datos.insertBefore(avisoS, buscador.nextSibling); } }
-else { paso1.insertBefore(buscador, ref); if (avisoS) { paso1.insertBefore(avisoS, ref); } }
-buscador.classList.toggle('buscador--paso2', enPaso2);
-};
+var ubicar = function () {};
 var elegir = function (clave, desplazar) {
 suite.value = clave;
 suite.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1042,7 +1037,7 @@ ubicar(true);
 pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '2'); p.classList.toggle('pasos__paso--hecho', p.dataset.paso === '1'); });
 actualizar();
 if (desplazar) {
-var destino = clave ? lista.querySelector('.hab--elegida') : document.getElementById('datos');
+var destino = document.getElementById('datos');
 var y = (destino || form).getBoundingClientRect().top + window.scrollY - 110;
 window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
