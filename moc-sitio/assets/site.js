@@ -855,6 +855,112 @@ if (form.elements[n]) { form.elements[n].addEventListener('change', calcular); f
 });
 calcular();
 }
+function iniciarCalendario() {
+var form = document.getElementById('form-reserva'), boton = document.getElementById('fechas-boton'), cal = document.getElementById('calendario');
+if (!form || !boton || !cal) { return; }
+var llegada = form.llegada, salida = form.salida, txt = document.getElementById('fechas-texto'), error = document.getElementById('fechas-error');
+var campo = boton.closest('.campo--fechas'), loc = texto('es-MX', 'en-GB');
+llegada.required = false; salida.required = false;
+var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+var fecha = function (v) { return new Date(v + 'T12:00:00'); };
+var hoy = iso(new Date());
+var ini = llegada.value || '', fin = salida.value || '';
+var vista = fecha(ini || hoy); vista.setDate(1);
+var corta = function (v) { return fecha(v).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }); };
+var noches = function () { return ini && fin ? Math.round((fecha(fin) - fecha(ini)) / 86400000) : 0; };
+var pintarTexto = function () {
+if (ini && fin) { txt.textContent = corta(ini) + ' – ' + corta(fin); }
+else if (ini) { txt.textContent = corta(ini) + ' – ' + texto('Salida', 'Check-out'); }
+else { txt.textContent = txt.dataset.vacio; }
+boton.classList.toggle('fechas-boton--lleno', !!ini);
+};
+var dias = (function () {
+var r = [], d = new Date(2024, 0, 1);
+for (var i = 0; i < 7; i++) { r.push(d.toLocaleDateString(loc, { weekday: 'narrow' })); d.setDate(d.getDate() + 1); }
+return r;
+})();
+var mes = function (base) {
+var y = base.getFullYear(), m = base.getMonth(), primero = new Date(y, m, 1), total = new Date(y, m + 1, 0).getDate();
+var h = '<div class="cal__mes"><p class="cal__titulo">' + (function (s) { return s.charAt(0).toUpperCase() + s.slice(1); })(primero.toLocaleDateString(loc, { month: 'long', year: 'numeric' })) + '</p>' +
+'<div class="cal__semana" aria-hidden="true">' + dias.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div><div class="cal__dias">';
+for (var b = 0; b < (primero.getDay() + 6) % 7; b++) { h += '<span></span>'; }
+for (var d = 1; d <= total; d++) {
+var v = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['cal__dia'];
+if (v === hoy) { cls.push('cal__dia--hoy'); }
+if (v === ini) { cls.push('cal__dia--inicio'); }
+if (v === fin) { cls.push('cal__dia--fin'); }
+if (ini && fin && v > ini && v < fin) { cls.push('cal__dia--rango'); }
+h += '<button type="button" class="' + cls.join(' ') + '" data-dia="' + v + '"' + (v < hoy ? ' disabled' : '') +
+' aria-pressed="' + (v === ini || v === fin) + '" aria-label="' + fecha(v).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '">' + d + '</button>';
+}
+return h + '</div></div>';
+};
+var pie = function () {
+var n = noches();
+if (n) { return n + texto(n === 1 ? ' noche' : ' noches', n === 1 ? ' night' : ' nights') + (n < 3 ? texto(' · mínimo tres', ' · three-night minimum') : ''); }
+return ini ? texto('Ahora elige tu salida', 'Now choose your check-out') : texto('Elige tu llegada', 'Choose your check-in');
+};
+var render = function () {
+var sig = new Date(vista.getFullYear(), vista.getMonth() + 1, 1);
+var minMes = new Date(); minMes.setDate(1);
+cal.innerHTML = '<div class="cal__nav"><button type="button" class="cal__flecha" data-mover="-1" aria-label="' + texto('Mes anterior', 'Previous month') + '"' +
+(vista <= minMes ? ' disabled' : '') + '>‹</button><button type="button" class="cal__flecha" data-mover="1" aria-label="' + texto('Mes siguiente', 'Next month') + '">›</button></div>' +
+'<div class="cal__meses">' + mes(vista) + mes(sig) + '</div>' +
+'<div class="cal__pie"><p class="cal__noches" aria-live="polite">' + pie() + '</p><button type="button" class="subrayado cal__borrar" data-borrar>' + texto('Borrar', 'Clear') +
+'</button><button type="button" class="boton cal__listo" data-listo>' + texto('Listo', 'Done') + '</button></div>';
+};
+var aplicar = function () {
+llegada.value = ini; salida.value = fin;
+llegada.dispatchEvent(new Event('change', { bubbles: true }));
+salida.dispatchEvent(new Event('change', { bubbles: true }));
+pintarTexto();
+if (ini && fin) { campo.classList.remove('campo--error'); error.hidden = true; }
+};
+var abierto = false;
+var abrir = function () {
+abierto = true; cal.hidden = false; boton.setAttribute('aria-expanded', 'true'); render();
+var foco = cal.querySelector('.cal__dia--inicio') || cal.querySelector('.cal__dia:not([disabled])');
+if (foco) { foco.focus({ preventScroll: true }); }
+};
+var cerrar = function (devolver) {
+abierto = false; cal.hidden = true; boton.setAttribute('aria-expanded', 'false');
+if (devolver) { boton.focus(); }
+};
+boton.addEventListener('click', function () { if (abierto) { cerrar(); } else { abrir(); } });
+cal.addEventListener('click', function (e) {
+var b = e.target.closest('button'); if (!b || b.disabled) { return; }
+if (b.dataset.dia) {
+var v = b.dataset.dia;
+if (!ini || fin || v <= ini) { ini = v; fin = ''; } else { fin = v; }
+aplicar(); render();
+var f = cal.querySelector('[data-dia="' + v + '"]'); if (f) { f.focus({ preventScroll: true }); }
+if (fin) { setTimeout(function () { cerrar(true); }, 380); }
+} else if (b.dataset.mover) {
+vista.setMonth(vista.getMonth() + parseInt(b.dataset.mover, 10)); render();
+} else if (b.hasAttribute('data-borrar')) {
+ini = ''; fin = ''; aplicar(); render();
+} else if (b.hasAttribute('data-listo')) { cerrar(true); }
+});
+cal.addEventListener('mouseover', function (e) {
+var b = e.target.closest('.cal__dia'); if (!ini || fin || !b) { return; }
+var h = b.dataset.dia;
+cal.querySelectorAll('.cal__dia').forEach(function (x) { x.classList.toggle('cal__dia--previo', x.dataset.dia > ini && x.dataset.dia <= h); });
+});
+document.addEventListener('click', function (e) { if (abierto && e.target.isConnected && !campo.contains(e.target)) { cerrar(); } });
+document.addEventListener('keydown', function (e) { if (abierto && e.key === 'Escape') { cerrar(true); } });
+form.addEventListener('submit', function (e) {
+if (ini && fin) { return; }
+e.preventDefault(); e.stopImmediatePropagation();
+campo.classList.add('campo--error');
+error.textContent = texto('Elige tus fechas de llegada y salida para enviar la solicitud.', 'Choose your check-in and check-out dates to send the request.');
+error.hidden = false;
+var y = campo.getBoundingClientRect().top + window.scrollY - 140;
+window.scrollTo({ top: y, behavior: 'smooth' });
+setTimeout(abrir, 350);
+}, true);
+pintarTexto();
+}
 function iniciarHabitaciones() {
 var form = document.getElementById('form-reserva'), lista = document.getElementById('habs');
 if (!form || !lista) { return; }
@@ -919,11 +1025,20 @@ foto.hidden = !c;
 }
 };
 var pasos = form.querySelectorAll('.pasos__paso');
+var buscador = form.querySelector('.buscador'), avisoS = document.getElementById('suite-aviso');
+var paso1 = buscador && buscador.parentNode, ref = avisoS ? avisoS.nextSibling : buscador && buscador.nextSibling, datos = document.getElementById('datos');
+var ubicar = function (enPaso2) {
+if (!buscador || !datos) { return; }
+if (enPaso2) { datos.insertBefore(buscador, datos.firstChild); if (avisoS) { datos.insertBefore(avisoS, buscador.nextSibling); } }
+else { paso1.insertBefore(buscador, ref); if (avisoS) { paso1.insertBefore(avisoS, ref); } }
+buscador.classList.toggle('buscador--paso2', enPaso2);
+};
 var elegir = function (clave, desplazar) {
 suite.value = clave;
 suite.dispatchEvent(new Event('change', { bubbles: true }));
 form.classList.add('con-eleccion', 'con-paso2');
 form.classList.remove('viendo-todas');
+ubicar(true);
 pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '2'); p.classList.toggle('pasos__paso--hecho', p.dataset.paso === '1'); });
 actualizar();
 if (desplazar) {
@@ -938,6 +1053,7 @@ if (b && !b.disabled) { elegir(b.dataset.elegir, true); }
 });
 var verTodas = function () {
 form.classList.add('viendo-todas');
+ubicar(false);
 pasos.forEach(function (p) { p.classList.toggle('pasos__paso--activo', p.dataset.paso === '1'); p.classList.remove('pasos__paso--hecho'); });
 };
 if (ver) { ver.addEventListener('click', verTodas); }
@@ -1378,7 +1494,7 @@ else if (!video.paused) { video.pause(); aMano = false; }
 pintar();
 }
 [iniciarSizes, iniciarWhatsapp, iniciarDudas, iniciarPantallaCompleta, iniciarFotosSuite, iniciarZoomVivo, iniciarSayIntro, iniciarPelicula, iniciarSangrado, iniciarMenu, iniciarBarra, iniciarVideo, iniciarFiltros, iniciarFiltrosGaleria, iniciarVisor, iniciarCarruseles, iniciarExplora, iniciarReposo, iniciarRotar, iniciarAcerca, iniciarSlides, iniciarVideoExpandible, iniciarTituloPortada,
-iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarCotizador, iniciarHabitaciones, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
+iniciarReservarMovil, iniciarApariciones, iniciarDosis, iniciarFormulario, iniciarCotizador, iniciarCalendario, iniciarHabitaciones, iniciarMapa, iniciarAnclas, iniciarEntradas].forEach(function (iniciar) {
 try { iniciar(); } catch (err) { if (window.console) { console.error(err); } }
 });
 })();
