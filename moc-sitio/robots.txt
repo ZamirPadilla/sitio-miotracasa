@@ -1,7 +1,7 @@
-# Mi Otra Casa · Sayulita · https://miotracasa.mx
+# Mi Otra Casa · Sayulita · https://miotracasa.travel
 # Todo el sitio es público y se puede rastrear: buscadores y asistentes con IA son bienvenidos.
-# Resumen para modelos de lenguaje: https://miotracasa.mx/llms.txt (completo: /llms-full.txt)
-# Equipo: https://miotracasa.mx/humans.txt
+# Resumen para modelos de lenguaje: https://miotracasa.travel/llms.txt (completo: /llms-full.txt)
+# Equipo: https://miotracasa.travel/humans.txt
 
 User-agent: *
 Allow: /
@@ -44,4 +44,4 @@ User-agent: Slackbot
 User-agent: TelegramBot
 Allow: /
 
-Sitemap: https://miotracasa.mx/sitemap.xml
+Sitemap: https://miotracasa.travel/sitemap.xml
